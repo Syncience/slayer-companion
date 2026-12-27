@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "verified_date": "2026-12-27",
+    "source": "Live in-game English UI capture (Slayer Legend)",
+    "total_beasts_seen": 19,
+    "notes": "Verified traits, skill descriptions, Mount, Scouting, and Shop economy directly from in-game English screens. Owned Effects and Skill Effect percentages reflect the observed Affection level."
+  },
+  "traits": {
+    "Wild": {
+      "icon": "Red Fang",
+      "families": ["Wolf", "Boar"],
+      "owned_mount_bonus": "Increased ATK while mounted on a Beast",
+      "primary_role": "Combat ATK buffs for active skills and knockback fights"
+    },
+    "Flying": {
+      "icon": "Blue Wing",
+      "families": ["Bat"],
+      "owned_mount_bonus": "Increased MSPD while mounted on a Beast",
+      "primary_role": "Movement speed boosts for wave-clearing and stage farming"
+    },
+    "Magic": {
+      "icon": "Purple Star",
+      "families": ["Rune Golem"],
+      "owned_mount_bonus": "Increased Affection gain while mounted on a Beast",
+      "primary_role": "Special mechanics (e.g., Dimensional Rift burst) and faster Affection leveling"
+    },
+    "Flying + Magic": {
+      "icon": "Blue Wing + Purple Star",
+      "families": ["Drago"],
+      "owned_mount_bonus": "Both MSPD and Affection gain while mounted on a Beast",
+      "primary_role": "Boss DMG multipliers tied to reaching max stacks on core ramping passive skills"
+    }
+  },
+  "beasts": [
+    { "name": "Gray Wolf", "family": "Wolf", "traits": ["Wild"], "rarity": "Standard", "observed_affection_lv": 20, "skill_effect": "After using 9 active attack skills during battle, ATK +11% for 10 sec.", "owned_atk_hp_pct": 3.68, "owned_mount_bonus": "ATK +2.92% while mounted" },
+    { "name": "Brown Wolf (Unverified EN)", "family": "Wolf", "traits": ["Wild"], "rarity": "Standard", "observed_affection_lv": 60, "skill_effect": "Wild-family combat ATK wolf variant", "notes": "Not individually opened in EN capture" },
+    { "name": "Blue Wolf (Unverified EN)", "family": "Wolf", "traits": ["Wild"], "rarity": "Standard", "observed_affection_lv": 20, "skill_effect": "Wild-family combat ATK wolf variant", "notes": "Not individually opened in EN capture" },
+    { "name": "Shadow Wolf", "family": "Wolf", "traits": ["Wild"], "rarity": "Gold Border", "observed_affection_lv": 10, "skill_effect": "After using 18 active attack skills during battle, ATK +25% for 10 sec.", "owned_atk_hp_pct": 10.52, "owned_mount_bonus": "ATK +5.49% while mounted" },
+    { "name": "Boar (Brown, Unverified EN)", "family": "Boar", "traits": ["Wild"], "rarity": "Standard", "observed_affection_lv": 20, "skill_effect": "Wild-family boar variant" },
+    { "name": "Boar (Red, Unverified EN)", "family": "Boar", "traits": ["Wild"], "rarity": "Standard", "observed_affection_lv": 26, "skill_effect": "Wild-family boar variant" },
+    { "name": "Dark Boar", "family": "Boar", "traits": ["Wild"], "rarity": "Standard (Awakened)", "observed_affection_lv": 70, "skill_effect": "When knocked back 5 times during battle, ATK +21% for 30 sec.", "owned_atk_hp_pct": 8.87, "owned_mount_bonus": "ATK +12.29% while mounted" },
+    { "name": "Purple Bat (Unverified EN)", "family": "Bat", "traits": ["Flying"], "rarity": "Standard", "observed_affection_lv": 28, "skill_effect": "Flying-family MSPD bat variant" },
+    { "name": "Gray Bat (Unverified EN)", "family": "Bat", "traits": ["Flying"], "rarity": "Standard", "observed_affection_lv": 1, "skill_effect": "Flying-family MSPD bat variant" },
+    { "name": "Red Bat (Unverified EN)", "family": "Bat", "traits": ["Flying"], "rarity": "Standard", "observed_affection_lv": 1, "skill_effect": "Flying-family MSPD bat variant" },
+    { "name": "Golden Bat", "family": "Bat", "traits": ["Flying"], "rarity": "Gold Border", "observed_affection_lv": 10, "skill_effect": "When 100 monsters are defeated during the battle, MSPD increases by +30% for 30 sec.", "owned_atk_hp_pct": 10.52, "owned_mount_bonus": "MSPD +2.2% while mounted" },
+    { "name": "Rune Golem (Green, Unverified EN)", "family": "Rune Golem", "traits": ["Magic"], "rarity": "Standard", "observed_affection_lv": 1, "skill_effect": "Magic-family Rune Golem variant" },
+    { "name": "Rune Golem (Brown, Unverified EN)", "family": "Rune Golem", "traits": ["Magic"], "rarity": "Standard", "observed_affection_lv": 1, "skill_effect": "Magic-family Rune Golem variant" },
+    { "name": "Rune Golem (Ice, Unverified EN)", "family": "Rune Golem", "traits": ["Magic"], "rarity": "Standard", "observed_affection_lv": 10, "skill_effect": "Magic-family Rune Golem variant" },
+    { "name": "Rift Rune Golem", "family": "Rune Golem", "traits": ["Magic"], "rarity": "Gold Border", "observed_affection_lv": 1, "skill_effect": "In the [Dimensional Rift], if no skills are used for 5 sec., DMG equal to 800% of the Rift Demon's HP will be inflicted. Additional Stun 100%.", "owned_atk_hp_pct": 10.0, "owned_mount_bonus": "Affection gain +5% while mounted" },
+    { "name": "Draco of Wind", "family": "Drago", "traits": ["Flying", "Magic"], "rarity": "Dual-Trait", "observed_affection_lv": 70, "skill_effect": "Upon reaching the maximum stacks of Speed Sword, DMG dealt to the Boss increases by 16% for 60 second(s).", "linked_skill": "Speed Sword", "owned_atk_hp_pct": 14.79, "owned_mount_bonus": "MSPD +6.15%, Affection gain +12.29% while mounted" },
+    { "name": "Draco of Earth", "family": "Drago", "traits": ["Flying", "Magic"], "rarity": "Dual-Trait", "observed_affection_lv": 20, "skill_effect": "Upon reaching the maximum stacks of Earth's Will, DMG dealt to the Boss increases by 17% for 60 second(s).", "linked_skill": "Earth's Will", "owned_atk_hp_pct": 6.68, "owned_mount_bonus": "MSPD +1.71%, Affection gain +3.41% while mounted" },
+    { "name": "Draco of Water", "family": "Drago", "traits": ["Flying", "Magic"], "rarity": "Dual-Trait", "observed_affection_lv": 20, "skill_effect": "Upon reaching the maximum stacks of Curved Blade, DMG dealt to the Boss increases by 25% for 60 second(s).", "linked_skill": "Curved Blade", "owned_atk_hp_pct": 8.35, "owned_mount_bonus": "MSPD +2.44%, Affection gain +4.87% while mounted" },
+    { "name": "Draco of Fire", "family": "Drago", "traits": ["Flying", "Magic"], "rarity": "Dual-Trait", "observed_affection_lv": 20, "skill_effect": "Upon reaching the maximum stacks of Burning Sword, DMG dealt to the Boss increases by 27% for 60 second(s).", "linked_skill": "Burning Sword", "owned_atk_hp_pct": 6.68, "owned_mount_bonus": "MSPD +1.71%, Affection gain +3.41% while mounted" }
+  ],
+  "scouting": {
+    "rotation": "Scouting Region changes weekly (observed: 6d left)",
+    "slots_per_region": 2,
+    "regions": ["Golden Meadow", "Empty Forest", "Canyon of Rage"]
+  },
+  "shop": {
+    "daily": [
+      { "item": "Heart Fruit", "limit": 1, "cost": "Free" },
+      { "item": "Whistle", "limit": 1, "cost": "5,000 Diamonds" }
+    ],
+    "weekly": [
+      { "item": "Whistle", "limit": 5, "cost": "8,000 Diamonds" },
+      { "item": "Heart Fruit", "limit": 10, "cost": "1,000 Diamonds" },
+      { "item": "Star Fruit", "limit": 5, "cost": "2,500 Diamonds" },
+      { "item": "Wolf Snack", "limit": 2, "cost": "10,000 Diamonds" },
+      { "item": "Boar Snack", "limit": 2, "cost": "10,000 Diamonds" },
+      { "item": "Bat Snack", "limit": 2, "cost": "10,000 Diamonds" },
+      { "item": "Rune Golem Snack", "limit": 2, "cost": "10,000 Diamonds" },
+      { "item": "Draco Snack", "limit": 2, "cost": "15,000 Diamonds" }
+    ]
+  }
+}
