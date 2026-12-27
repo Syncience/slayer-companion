@@ -1,0 +1,11 @@
+[
+  {
+    "timestamp": "2026-12-27T09:46:49+00:00",
+    "stage": 795,
+    "mpw": 4,
+    "clear_time_s": 43.2,
+    "source": "adb_live_sample",
+    "event_tag": "Hot Time",
+    "notes": "Live wave-bar pace sample on BlueStacks (121px -> 203px in 8.85s over 400px bar)"
+  }
+]

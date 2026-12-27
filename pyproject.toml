@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slayer-companion"
+version = "0.1.0"
+description = "Slayer Legend automated farming calculator, passive BlueStacks ADB clear-time tracker, MPW benchmark history, and Google Sheet v2 sync."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["slayer_companion*"]
