@@ -1,126 +1,149 @@
 ---
 id: beasts-guide
 title: Beasts System Guide
-description: Complete guide to Beasts in Slayer Legend - Ranch tabs, Wild/Flying/Magic/Drago traits, Mount bonuses, Scouting, Shop economy, and best Beast picks for farming, bosses, and Dimensional Rift.
+description: Universal guide to Beasts in Slayer Legend - traits, before/after upgrade scaling, individual Beast usage, combat and ease-of-use tier lists, and Starter to Endgame priorities.
 tags:
   - guides
   - beasts
   - mounts
+  - tier-list
   - progression
-  - strategy
 category: Guides
 date: 2026-12-27
 ---
 
 # Beasts System Guide
 
-The **Beasts** system is a companion and progression feature accessed from the **Companion -> Beast** tab. It lets you collect, feed, mount, and send beasts on weekly scouting trips while equipping **one active Beast Skill** per game mode. Because every beast also grants **Owned Effects** (passive Combat ATK/HP and Mounted bonuses), unlocking your full roster early pays off across the entire game.
+The **Beasts** system (accessed from **Companion -> Beast**) lets you collect, feed, mount, and dispatch beasts on weekly scouting trips while equipping **one active Beast Skill** per game mode. Every unlocked beast also grants permanent **Owned Effects** (passive Combat ATK/HP and Mounted bonuses), making roster completion valuable across every stage of the game.
 
-![Beasts Ranch overview showing the five bottom navigation icons: Beast, Mount, Scouting, SHOP, and Call](/images/content/guides/beasts-ranch-overview.jpg)
+![Beasts Ranch overview showing Beast, Mount, Scouting, SHOP, and Call tabs](/images/guides/beasts-ranch-overview.jpg)
 
-## Quick Navigation: The 5 Ranch Tabs
+## The 5 Ranch Tabs
 
-Inside the Beast Ranch, the bottom bar gives you five core actions:
+| Tab | Purpose | Best Habit |
+|-----|---------|------------|
+| **Beast** | View roster, check Skill Effects, feed fruits, awaken, and set active companion | Save different active beasts across presets `1-5` |
+| **Mount** | Ride one unlocked beast while hunting (`Mount 1/1`) | Riding steadily raises that beast's **Affection** ("gained by feeding fruits or hunting together") |
+| **Scouting** | Assign pairs of beasts to weekly rotating regions (`Golden Meadow`, `Empty Forest`, `Canyon of Rage`) | Keep all 3 regions active continuously |
+| **SHOP** | Exchange Diamonds for daily/weekly **Whistles**, **Heart Fruit**, **Star Fruit**, and **Snacks** | Always claim the **free daily Heart Fruit** |
+| **Call** | Summon new beasts and duplicates for awakening | Unlock every unique beast before chasing high awakenings |
 
-| Tab | What It Does | Key Tip |
-|-----|--------------|---------|
-| **Beast** | View all owned beasts, check Skill Effects, feed/awaken, and select your active companion | You can save different companions on presets `1-5` |
-| **Mount** | Ride one unlocked beast while hunting (`Mount (1/1)`) | Riding increases that beast's **Affection** faster |
-| **Scouting** | Send pairs of beasts into rotating weekly regions (`Golden Meadow`, `Empty Forest`, `Canyon of Rage`) | Keep all 3 regions running continuously for free progress |
-| **SHOP** | Exchange Diamonds for daily/weekly **Whistles**, **Heart Fruit**, **Star Fruit**, and **Snacks** | Grab the free daily **Heart Fruit** every single day |
-| **Call** | Summon beasts and duplicates for awakening | Prioritize unlocking every unique beast before chasing high awakenings |
+## The 4 Beast Traits
 
-## The 4 Beast Traits (Color-Coded Icons)
+![Beasts roster grid showing Wild, Flying, and Magic trait icons](/images/guides/beasts-roster-grid.jpg)
 
-Every beast belongs to one of **three core traits**—or both **Flying + Magic** for Dragos:
+| Trait | Icon | Beast Families | Owned Mount Bonus | Combat Focus |
+|-------|------|----------------|-------------------|--------------|
+| **Wild** | Red Fang | Wolves (4), Boars (3) | **+ATK%** while mounted | Attack buffs from active skill casts or knockbacks |
+| **Flying** | Blue Wing | Bats (4) | **+MSPD%** while mounted | Movement speed buffs for faster wave clears |
+| **Magic** | Purple Star | Rune Golems (4) | **+Affection Gain%** while mounted | Utility, Rift burst mechanics, and faster Affection leveling |
+| **Flying + Magic** | Wing + Star | Dragos (4) | Both **+MSPD%** and **+Affection Gain%** | `60s` Boss DMG% multipliers tied to ramping passive skills |
 
-![Beasts roster showing Wild wolves and boars, Flying bats, and Magic rune golems](/images/content/guides/beasts-roster-grid.jpg)
+## Before Upgrade vs After Upgrade Overview
 
-| Trait | Icon | Beast Families | Owned Mount Bonus | Main Combat Role |
-|-------|------|----------------|-------------------|------------------|
-| **Wild** | Red Fang | Wolves (4), Boars (3) | **+ATK%** while mounted | Raw attack buffs for active-skill bursts or knockback fights |
-| **Flying** | Blue Wing | Bats (4) | **+MSPD%** while mounted | Movement speed boosts for faster wave-clearing and stage farming |
-| **Magic** | Purple Star | Rune Golems (4) | **+Affection Gain%** while mounted | Utility and special mode effects (such as Dimensional Rift burst) |
-| **Flying + Magic** | Wing + Star | Dragos (4) | Both **+MSPD%** and **+Affection Gain%** | Huge **Boss DMG%** buffs tied to core ramping passive skills |
+Increasing a beast's **Affection** (by feeding fruits or riding it while hunting) and **Awakening** (using duplicate pulls) upgrades **three layers simultaneously**: passive Combat ATK/HP, Mounted bonus stats, and the active Skill Effect percentage.
 
-## Standout Beasts & Verified In-Game Skills
+| Upgrade Layer | Before Upgrade (Early / Low Affection) | After Upgrade (High Affection / Awakened) | Practical Impact |
+|---------------|----------------------------------------|-------------------------------------------|------------------|
+| **Owned Combat ATK / HP** | Standard Lv.20: `~3.7%` (Gold-border Lv.1: `10.0%`) | Awakened / Lv.70 MAX: `~8.9% - 14.8%+` | Permanent global damage & survival across all modes |
+| **Owned Mount Bonus** | Low single-trait bonus (`~1.7% - 2.9%`) | MAX-level bonus (`~6.2% MSPD` / `~12.3% ATK or Affection`) | Stacks passively while riding any beast |
+| **Skill Effect Trigger** | Standard base buff (e.g., `Gray Wolf +11% ATK`, `10s`) | Upgraded/higher-tier effect (e.g., `Shadow Wolf +25% ATK`, `Dark Boar +21% ATK`, `30s`, `Drago +16% to +27% Boss DMG`, `60s`) | Transforms beasts from minor helpers into major DPS multipliers |
+| **Dual-Trait Scaling** | Unlocked Lv.20 Drago (`+1.7% MSPD`, `+3.4% Affection`) | Lv.70 MAX Drago (`+6.15% MSPD`, `+12.29% Affection`) | Gives both farm speed and faster Affection growth for other beasts |
 
-Below are verified English in-game numbers from live gameplay captures. Remember that **Skill Effect** and **Owned Effects** scale upward as you increase **Affection** and **Awakening** stars.
+> Note: Exact values vary by beast rarity and awakening stars. Always compare the **Skill Effect** percentage directly inside the card rather than assuming the highest-level beast gives the largest boss bonus.
 
-### 1. Stage Farming: Golden Bat (`Flying`)
+## Individual Beast Usage Guide
 
-![Golden Bat skill effect showing +30% MSPD for 30 seconds after defeating 100 monsters](/images/content/guides/beasts-golden-bat.jpg)
+### Bats (`Flying` — Stage Farming & Speed)
 
-- **Skill Effect (Lv.10):** When **100** monsters are defeated during battle, **MSPD increases by +30% for 30 sec.**
-- **Owned Effects (Lv.10):** Combat ATK/HP **`10.52%`**, Mounted MSPD **`+2.2%`**.
-- **Best For:** Active stage farming (`18 MPW` cube/gold stages) and multi-wave speed modes where travel time between waves dominates your clear time.
+![Golden Bat skill card showing +30% MSPD after 100 kills](/images/guides/beasts-golden-bat.jpg)
 
-### 2. Dimensional Rift: Rift Rune Golem (`Magic`)
+- **Golden Bat (Gold Border):** When **100 monsters** are defeated during battle, **MSPD increases by +30% for 30 sec.** Ideal for active `18 MPW` cube/gold farming and fast wave clears.
+- **Standard Bats (Purple / Gray / Red):** Early Flying options used to unlock Flying bonuses and fill Scouting slots while hunting for Golden Bat.
 
-![Rift Rune Golem skill effect for Dimensional Rift](/images/content/guides/beasts-rift-golem.jpg)
+### Wolves & Boars (`Wild` — Combat ATK Buffs)
 
-- **Skill Effect (Lv.1):** In the **[Dimensional Rift]**, if no skills are used for **5 sec.**, deals DMG equal to **800% of the Rift Demon's HP** plus **100% Stun**.
-- **Owned Effects (Lv.1):** Combat ATK/HP **`10%`**, Mounted Affection Gain **`+5%`**.
-- **Best For:** Specialized **Dimensional Rift** setups where pausing skills briefly triggers a massive %HP blast and free stun window.
+- **Shadow Wolf (Gold Border):** After using **18 active attack skills**, **ATK +25% for 10 sec.** Reliable all-around boss and promotion beast with zero awkward conditions.
+- **Gray Wolf (Standard):** After using **9 active attack skills**, **ATK +11% for 10 sec.** Strong starter ATK beast while building your roster.
+- **Other Wolves (Brown / Blue):** Progression variants that boost owned ATK% and Scouting coverage.
+- **Dark Boar (Standard):** When **knocked back 5 times**, **ATK +21% for 30 sec.** Situational pick specifically for bosses that frequently knock your Slayer backward.
+- **Other Boars (Brown / Red):** Wild-family roster fillers and owned-effect contributors.
 
-### 3. Endgame Bossing: The Four Dragos (`Flying + Magic`)
+### Rune Golems (`Magic` — Utility & Dimensional Rift)
 
-Each **Drago** links directly to one of your four core ramping passive skills. Once that passive hits max stacks, your Drago grants a massive **60-second Boss DMG multiplier**:
+![Rift Rune Golem skill card for Dimensional Rift](/images/guides/beasts-rift-golem.jpg)
 
-![Draco of Wind linking to Speed Sword for +16% Boss DMG for 60 seconds](/images/content/guides/beasts-drago-wind.jpg)
+- **Rift Rune Golem (Gold Border):** In the **[Dimensional Rift]**, if **no skills are used for 5 sec.**, deals **800% of the Rift Demon's HP** with **100% Stun**. Requires deliberate skill timing (not pure auto), making it a high-skill specialist.
+- **Standard Rune Golems (Green / Brown / Ice):** Provide Magic trait Affection bonuses while mounted and fill Scouting pairs.
 
-![Draco of Fire linking to Burning Sword for +27% Boss DMG for 60 seconds](/images/content/guides/beasts-drago-fire.jpg)
+### The Four Dragos (`Flying + Magic` — Endgame Boss Multipliers)
 
-| Drago | Linked Passive Skill | Verified Boss DMG Bonus | Duration | Observed Affection |
-|-------|----------------------|-------------------------|----------|--------------------|
-| **Draco of Fire** | `Burning Sword` | **+27%** Boss DMG | `60s` | Lv.20 |
-| **Draco of Water** | `Curved Blade` | **+25%** Boss DMG | `60s` | Lv.20 |
-| **Draco of Earth** | `Earth's Will` | **+17%** Boss DMG | `60s` | Lv.20 |
-| **Draco of Wind** | `Speed Sword` | **+16%** Boss DMG | `60s` | Lv.70 (MAX) |
+Each Drago activates a **60-second Boss DMG% buff** when its paired ramping passive skill reaches **maximum stacks**:
 
-> **Beginner Tip:** Do not blindly assume a higher-level Drago always gives the biggest Boss DMG% bonus. Check which core passive reaches max stacks fastest in your rotation—and compare `Draco of Fire` (`Burning Sword`) and `Draco of Water` (`Curved Blade`) alongside `Draco of Wind` (`Speed Sword`).
+![Draco of Wind linking to Speed Sword](/images/guides/beasts-drago-wind.jpg)
 
-### 4. Combat ATK Picks: Wolves & Boars (`Wild`)
+![Draco of Fire linking to Burning Sword](/images/guides/beasts-drago-fire.jpg)
 
-- **Shadow Wolf (Lv.10, Gold Border):** After using **18 active attack skills**, **ATK +25% for 10 sec.** (Owned: Combat ATK/HP `10.52%`, Mounted ATK `+5.49%`). Great for fast-cycling boss rotations and high-level promotion tests.
-- **Gray Wolf (Lv.20):** After using **9 active attack skills**, **ATK +11% for 10 sec.** (Owned: Combat ATK/HP `3.68%`, Mounted ATK `+2.92%`). Solid early option until you unlock Shadow Wolf or Dragos.
-- **Dark Boar (Lv.70, MAX):** When knocked back **5 times**, **ATK +21% for 30 sec.** (Owned: Combat ATK/HP `8.87%`, Mounted ATK `+12.29%`). Strong situational pick in fights where bosses frequently knock your Slayer back.
+| Drago | Linked Passive Skill | Sample Verified Bonus | Best Pairing |
+|-------|----------------------|-----------------------|--------------|
+| **Draco of Fire** | `Burning Sword` | **+27% Boss DMG** (`60s`, Lv.20) | Fire/balanced boss setups running `Burning Sword` |
+| **Draco of Water** | `Curved Blade` | **+25% Boss DMG** (`60s`, Lv.20) | Crit/speed boss rotations running `Curved Blade` |
+| **Draco of Earth** | `Earth's Will` | **+17% Boss DMG** (`60s`, Lv.20) | High attack-speed builds stacking `Earth's Will` quickly |
+| **Draco of Wind** | `Speed Sword` | **+16% Boss DMG** (`60s`, Lv.70 MAX) | Fast auto-attack builds & Closed Mine / speed slots |
 
-## Mount & Scouting Loop
+## Combat & Ease-of-Use Tier List
 
-![Mount screen riding Draco of Wind](/images/content/guides/beasts-mount.jpg)
+| Tier | Beast | Best Use-Case | Ease of Use | Why |
+|------|-------|---------------|-------------|-----|
+| **S** | **Draco of Fire** | Boss / Promotion / Rift | **Easy (Auto)** | Huge `+27%` Boss DMG for `60s` from `Burning Sword` max stacks |
+| **S** | **Draco of Water** | Boss / Promotion / Rift | **Easy (Auto)** | `+25%` Boss DMG for `60s` from `Curved Blade` max stacks |
+| **S** | **Golden Bat** | Stage Farming (`10/18 MPW`) | **Easy (Auto)** | Passive `+30% MSPD` after 100 kills with zero manual input |
+| **A** | **Shadow Wolf** | General Boss / Early Promotion | **Easy (Auto)** | Consistent `+25% ATK` every 18 active skills; works in any element |
+| **A** | **Draco of Earth** | Boss / Promotion | **Easy (Auto)** | Strong `+17%` Boss DMG (`60s`) paired with `Earth's Will` |
+| **A** | **Draco of Wind** | Speed Boss / Closed Mine | **Easy (Auto)** | `+16%` Boss DMG (`60s`) + great dual-trait Mounted bonuses |
+| **A** | **Rift Rune Golem** | Dimensional Rift Specialist | **Hard (Manual)** | Massive `800%` HP blast + stun, but requires pausing skills for `5s` |
+| **B** | **Dark Boar** | Knockback Boss Fights | **Medium (Situational)** | High uptime `+21% ATK (30s)`, only triggers if boss knocks you back |
+| **B** | **Gray Wolf** | Starter Combat | **Easy (Auto)** | Reliable early `+11% ATK` until stronger beasts are unlocked |
+| **C** | **Standard Bats / Boars / Golems** | Owned Effects & Scouting | **Easy** | Best kept for passive stats and weekly Scouting assignments |
 
-![Scouting screen showing Golden Meadow, Empty Forest, and Canyon of Rage](/images/content/guides/beasts-scouting.jpg)
+## Progression Lesson: Starter -> Mid-Game -> Endgame
 
-1. **Always Keep a Beast Mounted (`Mount 1/1`):** Mounting lets you hunt together and passively boosts **Affection** for the mounted beast.
-2. **Keep All 3 Scouting Regions Active:** Scouting regions rotate weekly (`Scouting Region change in: 6d`). Assign two beasts per region (**Golden Meadow**, **Empty Forest**, **Canyon of Rage**) and restart them whenever timers complete.
+### 1. Starter Tier (Building Your Roster)
+- **Goal:** Unlock every unique beast slot before chasing high awakenings.
+- **Equip:** `Gray Wolf` for bosses; any `Flying` bat for stage farming.
+- **Mount & Scouting:** Always mount `1/1` beast and run all 3 Scouting regions.
+- **Shop Priority:** Claim **Free daily Heart Fruit** -> **Daily Whistle (`5,000`)** -> **Weekly Whistles** if actively unlocking missing beasts.
 
-## Beast Shop Economy (Daily & Weekly)
+### 2. Mid-Game Tier (Specializing Presets)
+- **Goal:** Split **Farming** (`Golden Bat` on Preset 1) and **Bossing** (`Shadow Wolf` or your first `Drago` on Preset 2).
+- **Shop Priority:** **Weekly Heart Fruit (`1,000`)** + **Star Fruit (`2,500`)** + **Draco Snacks (`15,000`)** when Diamond budget allows.
+- **Check Dungeon Snapshots:** Never leave the Beast Skill slot empty in **Closed Mine** or **Dimensional Rift** battle settings.
 
-![Beast SHOP screen showing daily and weekly Diamond prices](/images/content/guides/beasts-shop.jpg)
+### 3. Endgame Tier (Optimizing Multipliers & Awakenings)
+- **Goal:** Match your **Drago** (`Fire` / `Water` / `Earth` / `Wind`) to the ramping passive that stacks fastest in your rotation, or master the `5s` pause timing with **Rift Rune Golem** inside high-tier Dimensional Rifts.
+- **Shop Priority:** Focus **Draco Snacks (`15,000`)** weekly while maxing Affection across high-value Owned Effect beasts.
+
+## Mount, Scouting & Shop Reference
+
+![Mount screen showing Mount (1/1) active](/images/guides/beasts-mount.jpg)
+
+![Scouting screen with three weekly rotating regions](/images/guides/beasts-scouting.jpg)
+
+![Beast SHOP showing Daily and Weekly items](/images/guides/beasts-shop.jpg)
 
 | Reset | Item | Limit | Cost | Priority |
 |-------|------|-------|------|----------|
-| **Daily** | **Heart Fruit** | `1/1` | **Free** | Always claim |
-| **Daily** | **Whistle** | `1/1` | `5,000 Diamonds` | Good value early while unlocking roster |
-| **Weekly** | **Heart Fruit** | `10/10` | `1,000 Diamonds` | High priority for Affection milestones |
-| **Weekly** | **Star Fruit** | `5/5` | `2,500 Diamonds` | High priority for steady upgrades |
-| **Weekly** | **Whistle** | `5/5` | `8,000 Diamonds` | Buy if still unlocking key Dragos / Gold-border beasts |
-| **Weekly** | **Wolf / Boar / Bat / Rune Golem Snack** | `2/2` each | `10,000 Diamonds` | Mid-to-late game once core pulls are done |
-| **Weekly** | **Draco Snack** | `2/2` | `15,000 Diamonds` | Best long-term Snack investment for bossing |
+| **Daily** | Heart Fruit | `1/1` | **Free** | Mandatory |
+| **Daily** | Whistle | `1/1` | `5,000 Diamonds` | Starter/Mid-game unlock priority |
+| **Weekly** | Heart Fruit | `10/10` | `1,000 Diamonds` | High priority |
+| **Weekly** | Star Fruit | `5/5` | `2,500 Diamonds` | High priority |
+| **Weekly** | Whistle | `5/5` | `8,000 Diamonds` | Buy while unlocking roster |
+| **Weekly** | Wolf / Boar / Bat / Rune Golem Snack | `2/2` each | `10,000 Diamonds` | Mid-to-late game |
+| **Weekly** | Draco Snack | `2/2` | `15,000 Diamonds` | Top long-term boss investment |
 
-## Quick-Pick Beast Cheat Sheet
-
-| Game Mode | Recommended Beast | Why It Wins |
-|-----------|-------------------|-------------|
-| **Stage Farming (`18 MPW`)** | **Golden Bat** | `+30% MSPD` after 100 kills speeds up wave-to-wave travel |
-| **Closed Mine / Rush** | **Draco of Wind** or **Golden Bat** | Never leave the Beast Skill slot empty in Dungeon Battle settings |
-| **Boss / Promotion** | **Draco of Fire / Water** or **Shadow Wolf** | Massive `60s` Boss DMG% multiplier or `+25% ATK` skill-cycle buff |
-| **Dimensional Rift** | **Rift Rune Golem** (or **Draco of Fire/Water**) | `800%` Rift Demon HP blast + `100% Stun` if pausing skills 5s |
-
-## Related Tools & Guides
+## Related Guides & Tools
 
 - [Familiar Guide](/guides/familiars-guide)
-- [Adventure Dungeons & Battle Settings](/guides/adventure-dungeons)
 - [Skill Sub-Systems & Immortal Skills](/guides/skill-synergy-and-immortal-skills)
+- [Adventure Dungeons & Battle Settings](/guides/adventure-dungeons)
 - [Battle Loadouts Tool](/battle-loadouts)
