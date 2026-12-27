@@ -113,6 +113,79 @@ class TestSynergyEngine(unittest.TestCase):
             self.assertIn("boss", latest)
             self.assertEqual(latest["boss"]["optimal_score"], 140.0)
 
+    def test_rave_and_mantra_none_element_safe_and_impact(self) -> None:
+        base_skills = [
+            "Demon Hunt",
+            "Meditation",
+            "Wrath of Gods",
+            "Earth's Will",
+            "Speed Sword",
+            "Curved Blade",
+            "Burning Sword",
+            "Blizzard",
+            "Dancing Waves",
+        ]
+        stones = [
+            SkillStoneSpec("Water", "Cooldown", "B"),
+            SkillStoneSpec("Earth", "Time", "A"),
+            SkillStoneSpec("Earth", "Heat", "A"),
+        ]
+        no_rave = RiftLoadout(
+            name="NoRave",
+            skills=base_skills,
+            skill_levels={"Rave": 1},
+            spirits=["Sala", "Loar", "Noah"],
+            familiar_element="Earth",
+            stones=stones,
+        )
+        with_rave = RiftLoadout(
+            name="WithRave",
+            skills=base_skills + ["Rave"],
+            skill_levels={"Rave": 1},
+            spirits=["Sala", "Loar", "Noah"],
+            familiar_element="Earth",
+            stones=stones,
+        )
+        e_no = evaluate_rift_loadout(self.db, no_rave)
+        e_rave = evaluate_rift_loadout(self.db, with_rave)
+        self.assertIn("Rave", e_rave.skill_breakdown)
+        self.assertGreater(e_rave.dmg_per_min_index, e_no.dmg_per_min_index)
+        self.assertTrue(any("Rave" in edge["from"] for edge in e_rave.synergy_graph))
+
+        farm_with_rave = evaluate_mode_loadout(self.db, with_rave, "stage_farm")
+        self.assertIn("Rave", farm_with_rave.misaligned_skills)
+
+        m0 = evaluate_rift_loadout(self.db, with_rave)
+        m1 = evaluate_rift_loadout(
+            self.db,
+            RiftLoadout(
+                name="Mantra1",
+                skills=base_skills + ["Rave"],
+                skill_levels={"Rave": 1},
+                spirits=["Sala", "Loar", "Noah"],
+                familiar_element="Earth",
+                stones=stones,
+                mantra_level=1,
+            ),
+        )
+        m5 = evaluate_rift_loadout(
+            self.db,
+            RiftLoadout(
+                name="Mantra5",
+                skills=base_skills + ["Rave"],
+                skill_levels={"Rave": 1},
+                spirits=["Sala", "Loar", "Noah"],
+                familiar_element="Earth",
+                stones=stones,
+                mantra_level=5,
+            ),
+        )
+        self.assertGreater(m1.dmg_per_min_index, m0.dmg_per_min_index)
+        self.assertGreater(m5.dmg_per_min_index, m1.dmg_per_min_index)
+        self.assertTrue(any("Mantra" in edge["from"] for edge in m1.synergy_graph))
+        self.assertAlmostEqual(m1.dmg_per_min_index / m0.dmg_per_min_index, 1.30, delta=0.05)
+        self.assertAlmostEqual(m5.dmg_per_min_index / m0.dmg_per_min_index, 1.70, delta=0.08)
+
 
 if __name__ == "__main__":
     unittest.main()

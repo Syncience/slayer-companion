@@ -136,6 +136,7 @@ class RiftLoadout:
     stones: list[SkillStoneSpec] = field(default_factory=list)
     mp_regen_per_s: float = 18.0
     base_atk_per_s: float = 2.0
+    mantra_level: int = 0
 
 
 @dataclass(slots=True)
@@ -189,8 +190,10 @@ class SynergyDatabase:
         return base + up * (lv - 1)
 
 
-def _stone_modifiers(stones: list[SkillStoneSpec], element: str) -> tuple[float, float, float]:
+def _stone_modifiers(stones: list[SkillStoneSpec], element: str | None) -> tuple[float, float, float]:
     """Return (cd_mult, duration_mult, heat_req_mult) for an element."""
+    if not element:
+        return 1.0, 1.0, 1.0
     cd_red = 0.0
     dur_add = 0.0
     heat_red = 0.0
@@ -370,6 +373,14 @@ def evaluate_rift_loadout(
             atk_add += val
 
     avg_atk_mult = 1.0 + atk_add
+    if loadout.mantra_level > 0:
+        mantra_pct = db.skill_value("Mantra", loadout.mantra_level) / 100.0
+        avg_atk_mult *= 1.0 + mantra_pct
+        synergy_graph.append({
+            "from": f"Immortal:Mantra (Lv.{loadout.mantra_level})",
+            "to": "Account Global ATK & HP",
+            "effect": f"+{mantra_pct * 100:.0f}% Total ATK & HP (no slot)",
+        })
     mp_supply = loadout.mp_regen_per_s * (1.35 if "Mana's Blessing" in skills else 1.0)
     mp_eff = min(1.0, mp_supply / max(mp_demand_per_s, 0.1))
 
@@ -404,9 +415,17 @@ def evaluate_rift_loadout(
     if "Rave" in skills:
         lv = loadout.skill_levels.get("Rave", 1)
         rave_pct = db.skill_value("Rave", lv) / 100.0
-        rave_bonus = total_index * (5.0 / window_s) * 1.5 * rave_pct
+        eff_rave_cd = 60.0 / (med_cd_factor * herh_factor)
+        rave_casts = min(2.0, max(1.0, window_s / max(eff_rave_cd, 25.0)))
+        burst_mult = 2.2 if "Wrath of Gods" in skills else 1.5
+        rave_bonus = total_index * (5.0 / window_s) * burst_mult * rave_pct * rave_casts
         skill_breakdown["Rave"] = round(rave_bonus, 2)
         total_index += rave_bonus
+        synergy_graph.append({
+            "from": f"Immortal:Rave (Lv.{lv})",
+            "to": "5s Burst Window",
+            "effect": f"{rave_pct * 100:.0f}% echo x{rave_casts:.2f} casts (burst {burst_mult:.1f}x)",
+        })
 
     return LoadoutEvaluation(
         name=loadout.name,
@@ -468,7 +487,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
         "label": "Stage Farming (Slot 1)",
         "target_type": "aoe_mob",
         "preferred_skills": {"Fulgurous", "Red Lightning", "Blizzard", "Supersonic", "Thunderbolt Slash", "Flame Wave", "Meditation", "Agile", "Speed Sword", "Earth's Will"},
-        "penalized_skills": {"Demon Hunt", "Wrath of Gods", "Dancing Waves", "Rage"},
+        "penalized_skills": {"Demon Hunt", "Wrath of Gods", "Dancing Waves", "Rage", "Rave"},
         "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Todd", "Luga", "Herh"},
         "penalized_spirits": {"Loar", "Noah", "Sala", "Ark", "Bo"},
         "require_dodge": False,
@@ -477,7 +496,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
     "boss": {
         "label": "Stage / Promotion Boss (Slot 2)",
         "target_type": "single_boss",
-        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Meditation", "Blizzard", "Hellfire Slash", "Flame Slash", "Fire Blast", "Pillar of Fire", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current"},
+        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Rave", "Meditation", "Blizzard", "Hellfire Slash", "Flame Slash", "Fire Blast", "Pillar of Fire", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current"},
         "penalized_skills": {"Fulgurous", "Agile", "Mana's Blessing"},
         "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
         "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
@@ -487,7 +506,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
     "dimensional_rift": {
         "label": "Dimensional Rift (รอยแยกมิติ)",
         "target_type": "single_boss",
-        "preferred_skills": {"Demon Hunt", "Blizzard", "Wrath of Gods", "Curved Blade", "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation", "Strong Current"},
+        "preferred_skills": {"Demon Hunt", "Blizzard", "Wrath of Gods", "Rave", "Curved Blade", "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation", "Strong Current"},
         "penalized_skills": {"Fulgurous", "Agile", "Todd", "Luga"},
         "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
         "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
@@ -498,7 +517,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
         "label": "Closed Mine (เหมืองปิด)",
         "target_type": "aoe_rush",
         "preferred_skills": {"Supersonic", "Agile", "Fulgurous", "Red Lightning", "Blizzard", "Lightning Body", "Thunderbolt Slash", "Meditation", "Speed Sword", "Earth's Will"},
-        "penalized_skills": {"Demon Hunt", "Dancing Waves", "Rage", "Wrath of Gods"},
+        "penalized_skills": {"Demon Hunt", "Dancing Waves", "Rage", "Wrath of Gods", "Rave"},
         "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Herh"},
         "penalized_spirits": {"Loar", "Noah", "Sala", "Bo"},
         "require_dodge": False,
@@ -508,7 +527,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
         "label": "Forest of Circulation (ป่าแห่งการหมุนเวียน)",
         "target_type": "aoe_mob",
         "preferred_skills": {"Fulgurous", "Supersonic", "Red Lightning", "Blizzard", "Flame Wave", "Meditation", "Speed Sword", "Earth's Will", "Burning Sword", "Curved Blade"},
-        "penalized_skills": {"Demon Hunt", "Dancing Waves"},
+        "penalized_skills": {"Demon Hunt", "Dancing Waves", "Rave"},
         "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Herh"},
         "penalized_spirits": {"Loar", "Noah", "Bo"},
         "require_dodge": False,
@@ -518,7 +537,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
         "label": "Training Cave (ถ้ำฝึกฝน)",
         "target_type": "aoe_rush",
         "preferred_skills": {"Supersonic", "Fulgurous", "Red Lightning", "Blizzard", "Flame Wave", "Meditation", "Wrath of Gods", "Speed Sword", "Earth's Will", "Agile"},
-        "penalized_skills": {"Dancing Waves"},
+        "penalized_skills": {"Dancing Waves", "Rave"},
         "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Herh"},
         "penalized_spirits": {"Todd", "Luga", "Bo"},
         "require_dodge": False,
@@ -527,7 +546,7 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
     "dragon_valley": {
         "label": "Dragon Valley (หุบเขามังกร)",
         "target_type": "single_boss",
-        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Meditation", "Blizzard", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Hellfire Slash"},
+        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Rave", "Meditation", "Blizzard", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Hellfire Slash"},
         "penalized_skills": {"Fulgurous", "Agile"},
         "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
         "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
@@ -537,11 +556,21 @@ MODE_PROFILES: dict[str, dict[str, Any]] = {
     "sleeping_flame": {
         "label": "Shelter of Sleeping Flame (ที่พักพิงของเพลิงที่หลับใหล)",
         "target_type": "single_boss",
-        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Meditation", "Blizzard", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Dancing Waves"},
+        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Rave", "Meditation", "Blizzard", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Dancing Waves"},
         "penalized_skills": {"Fulgurous", "Agile"},
         "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
         "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
         "require_dodge": True,
+        "speed_weight": 1.0,
+    },
+    "companion_boss": {
+        "label": "Companion Fight (Elemental Boss)",
+        "target_type": "single_boss",
+        "preferred_skills": {"Rave", "Wrath of Gods", "Demon Hunt", "Blizzard", "Meditation", "Hellfire Slash", "Pillar of Fire", "Supersonic", "Red Lightning", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Dancing Waves"},
+        "penalized_skills": {"Agile", "Mana's Blessing"},
+        "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
+        "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
+        "require_dodge": False,
         "speed_weight": 1.0,
     },
 }

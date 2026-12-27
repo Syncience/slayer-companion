@@ -1,15 +1,15 @@
 [
   {
-    "timestamp": "2026-12-27T11:21:46+00:00",
+    "timestamp": "2026-12-27T12:19:41+00:00",
     "mode": "stage_farm",
     "slot_label": "Slot 1 (Stage 790 Farm)",
     "current_filled": "10/10",
-    "current_score": 57078.2,
-    "optimal_score": 65847.6,
-    "delta_pct": 15.36,
+    "current_score": 57653.0,
+    "optimal_score": 66449.0,
+    "delta_pct": 15.26,
     "verdict": "UPGRADE_RECOMMENDED",
-    "current_key_setup": "Familiar=Je-Pe-Rion; Spirits=Zappy,Mum,Todd; Skills=10",
-    "recommended_swaps": "Swap Rage -> Agile (move speed) & Flame Wave -> Thunderbolt Slash on 18 MPW",
+    "current_key_setup": "Familiar=Je-Pe-Rion; Spirits=Zappy,Mum,Todd; Skills=10; Mantra=Lv.1",
+    "recommended_swaps": "Swap Rage -> Agile (move speed) & Flame Wave -> Thunderbolt Slash on 18 MPW; do NOT equip Rave here",
     "synergy_notes": "Suboptimal skills for stage_farm: Rage",
     "current_skills": [
       "Rage",
@@ -37,16 +37,16 @@
     ]
   },
   {
-    "timestamp": "2026-12-27T11:21:46+00:00",
+    "timestamp": "2026-12-27T12:19:41+00:00",
     "mode": "boss",
     "slot_label": "Slot 2 (Boss - 8/10 slots!)",
     "current_filled": "8/10",
-    "current_score": 83542.4,
-    "optimal_score": 170071.8,
-    "delta_pct": 103.58,
+    "current_score": 108605.2,
+    "optimal_score": 295951.4,
+    "delta_pct": 172.5,
     "verdict": "UPGRADE_RECOMMENDED",
-    "current_key_setup": "Familiar=Ti-Ku-Na; Spirits=Herh,Noah,Ark; Skills=8",
-    "recommended_swaps": "Fill Slot 1 -> Wrath of Gods & Slot 10 -> Dancing Waves/Hellfire Slash; spirits -> Sala (Lv100) + Loar + Noah",
+    "current_key_setup": "Familiar=Ti-Ku-Na; Spirits=Herh,Noah,Ark; Skills=8; Mantra=Lv.1",
+    "recommended_swaps": "Fill Slot 1 -> Wrath of Gods & Slot 10 -> Rave (Lv.1); spirits -> Sala (Lv.100) + Loar (Lv.99) + Noah (Lv.98)",
     "synergy_notes": "2 EMPTY skill slot(s) leaving significant power unused",
     "current_skills": [
       "Earth's Will",
@@ -68,20 +68,20 @@
       "Strong Current",
       "Meditation",
       "Blizzard",
-      "Dancing Waves"
+      "Rave"
     ]
   },
   {
-    "timestamp": "2026-12-27T11:21:46+00:00",
+    "timestamp": "2026-12-27T12:19:41+00:00",
     "mode": "dimensional_rift",
     "slot_label": "Dimensional Rift (รอยแยกมิติ)",
     "current_filled": "10/10",
-    "current_score": 110365.3,
-    "optimal_score": 173664.9,
-    "delta_pct": 57.35,
+    "current_score": 143474.9,
+    "optimal_score": 226391.4,
+    "delta_pct": 57.79,
     "verdict": "UPGRADE_RECOMMENDED",
-    "current_key_setup": "Familiar=Ti-Ku-Na; Spirits=Herh,Noah,Ark; Skills=10",
-    "recommended_swaps": "Keep all 10 Skills + Ti-Ku-Na + Stones! Test swapping Ark/Herh -> Sala (Lv100) + Loar (Lv98)",
+    "current_key_setup": "Familiar=Ti-Ku-Na; Spirits=Herh,Noah,Ark; Skills=10; Mantra=Lv.1",
+    "recommended_swaps": "Keep all 10 Skills (Strong Current & Dancing Waves intact)! Swap Spirits -> Sala (Lv.100) + Loar (Lv.99) + Noah (Lv.98). Note: Strong Current -> Rave Lv.1 hurts (-8.95%); Dancing Waves -> Rave Lv.1 (+106.3%) only if dodge not needed",
     "synergy_notes": "Strong synergy alignment",
     "current_skills": [
       "Demon Hunt",
@@ -109,16 +109,16 @@
     ]
   },
   {
-    "timestamp": "2026-12-27T11:21:46+00:00",
+    "timestamp": "2026-12-27T12:19:41+00:00",
     "mode": "closed_mine",
     "slot_label": "Closed Mine (เหมืองปิด)",
     "current_filled": "10/10",
-    "current_score": 68118.3,
-    "optimal_score": 67632.4,
-    "delta_pct": -0.71,
+    "current_score": 69046.1,
+    "optimal_score": 68367.4,
+    "delta_pct": -0.98,
     "verdict": "KEEP_CURRENT",
-    "current_key_setup": "Familiar=Je-Pe-Rion; Spirits=Zappy,Herh,Mum; Skills=10",
-    "recommended_swaps": "Equip EMPTY Beast Skill slot -> Wind Drago! Swap Warrior Burn -> Fulgurous & Lightning Stroke -> Thunderbolt Slash",
+    "current_key_setup": "Familiar=Je-Pe-Rion; Spirits=Zappy,Herh,Mum; Skills=10; Mantra=Lv.1",
+    "recommended_swaps": "Equip EMPTY Beast Skill slot -> Wind Drago (ดราโกแห่งลม)! Current 10 skills already beat swap slightly",
     "synergy_notes": "Strong synergy alignment",
     "current_skills": [
       "Supersonic",
@@ -146,15 +146,15 @@
     ]
   },
   {
-    "timestamp": "2026-12-27T11:21:46+00:00",
+    "timestamp": "2026-12-27T12:19:41+00:00",
     "mode": "forest_circulation",
     "slot_label": "Forest of Circulation (ป่าแห่งการหมุนเวียน)",
     "current_filled": "10/10",
-    "current_score": 210989.0,
-    "optimal_score": 218853.7,
-    "delta_pct": 3.73,
+    "current_score": 217606.8,
+    "optimal_score": 223588.3,
+    "delta_pct": 2.75,
     "verdict": "UPGRADE_RECOMMENDED",
-    "current_key_setup": "Familiar=Je-Ku-Rion; Spirits=Zappy,Ark,Mum; Skills=10",
+    "current_key_setup": "Familiar=Je-Ku-Rion; Spirits=Zappy,Ark,Mum; Skills=10; Mantra=Lv.1",
     "recommended_swaps": "Swap double-HP-drain (Warrior Burn + Lightning Body + Rage) -> Meditation + Blizzard + Fulgurous; Ark -> Herh",
     "synergy_notes": "Strong synergy alignment",
     "current_skills": [
@@ -183,15 +183,15 @@
     ]
   },
   {
-    "timestamp": "2026-12-27T11:21:46+00:00",
+    "timestamp": "2026-12-27T12:19:41+00:00",
     "mode": "training_cave",
     "slot_label": "Training Cave (ถ้ำฝึกฝน)",
     "current_filled": "10/10",
-    "current_score": 84988.6,
-    "optimal_score": 162603.6,
-    "delta_pct": 91.32,
+    "current_score": 93798.4,
+    "optimal_score": 167662.1,
+    "delta_pct": 78.75,
     "verdict": "UPGRADE_RECOMMENDED",
-    "current_key_setup": "Familiar=Ti-Ku-Rion; Spirits=Sala,Ark,Luga; Skills=10",
+    "current_key_setup": "Familiar=Ti-Ku-Rion; Spirits=Sala,Ark,Luga; Skills=10; Mantra=Lv.1",
     "recommended_swaps": "Keep Luga + 2x EXP Promo options! Swap Demon Hunt/Giga -> Supersonic/Red Lightning/Fulgurous for faster XP waves",
     "synergy_notes": "Suboptimal spirits for training_cave: Luga",
     "current_skills": [
@@ -217,6 +217,80 @@
       "Meditation",
       "Fulgurous",
       "Burning Sword"
+    ]
+  },
+  {
+    "timestamp": "2026-12-27T12:19:41+00:00",
+    "mode": "dragon_valley",
+    "slot_label": "Dragon Valley (หุบเขามังกร - Ended/Closed)",
+    "current_filled": "10/10",
+    "current_score": 188000.8,
+    "optimal_score": 226063.0,
+    "delta_pct": 20.25,
+    "verdict": "UPGRADE_RECOMMENDED",
+    "current_key_setup": "Familiar=Hi-Ku-Reo; Spirits=Sala,Noah,Loar; Skills=10; Mantra=Lv.1",
+    "recommended_swaps": "Live status: หุบเขามังกรสิ้นสุดแล้ว (ended/closed). When open, use Warrior Burn -> Rave with Sala/Loar/Noah",
+    "synergy_notes": "Strong synergy alignment",
+    "current_skills": [
+      "Burning Sword",
+      "Demon Hunt",
+      "Blizzard",
+      "Wrath of Gods",
+      "Curved Blade",
+      "Hellfire Slash",
+      "Warrior Burn",
+      "Meditation",
+      "Speed Sword",
+      "Earth's Will"
+    ],
+    "optimal_skills": [
+      "Burning Sword",
+      "Demon Hunt",
+      "Blizzard",
+      "Wrath of Gods",
+      "Curved Blade",
+      "Hellfire Slash",
+      "Rave",
+      "Meditation",
+      "Speed Sword",
+      "Earth's Will"
+    ]
+  },
+  {
+    "timestamp": "2026-12-27T12:19:41+00:00",
+    "mode": "sleeping_flame",
+    "slot_label": "Shelter of Sleeping Flame (ที่พักพิงของเพลิงที่หลับใหล)",
+    "current_filled": "10/10",
+    "current_score": 165626.0,
+    "optimal_score": 199247.2,
+    "delta_pct": 20.3,
+    "verdict": "UPGRADE_RECOMMENDED",
+    "current_key_setup": "Familiar=Hi-Ku-Reo; Spirits=Sala,Noah,Loar; Skills=10; Mantra=Lv.1",
+    "recommended_swaps": "Spirits (Sala100+Noah98+Loar99), Hi-Ku-Reo, Shadow Wolf & 2x33% Extra ATK already optimal! Swap Warrior Burn -> Rave",
+    "synergy_notes": "Missing Dancing Waves survival dodge",
+    "current_skills": [
+      "Burning Sword",
+      "Demon Hunt",
+      "Blizzard",
+      "Wrath of Gods",
+      "Curved Blade",
+      "Hellfire Slash",
+      "Warrior Burn",
+      "Meditation",
+      "Speed Sword",
+      "Earth's Will"
+    ],
+    "optimal_skills": [
+      "Burning Sword",
+      "Demon Hunt",
+      "Blizzard",
+      "Wrath of Gods",
+      "Curved Blade",
+      "Hellfire Slash",
+      "Rave",
+      "Meditation",
+      "Speed Sword",
+      "Earth's Will"
     ]
   }
 ]
