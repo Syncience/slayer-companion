@@ -11,7 +11,13 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-from slayer_companion.src.adapters import ClearTimeTracker, OrangeBarReading, decode_orange_bar_pct
+from slayer_companion.src.adapters import (
+    ClearTimeTracker,
+    OrangeBarReading,
+    build_rift_x10_plan,
+    decode_orange_bar_pct,
+    execute_rift_plan,
+)
 from slayer_companion.src.core import HistoryStore
 from slayer_companion.src.web import CompanionApp, create_server
 
@@ -108,7 +114,7 @@ class TestWebServerApi(unittest.TestCase):
 
     def test_state_advisor_and_history_endpoints(self) -> None:
         state = self._get("/api/state")
-        self.assertEqual(state["dataset_meta"]["max_stage"], 1500)
+        self.assertEqual(state["dataset_meta"]["max_stage"], 2000)
         self.assertEqual(len(state["stage_yields"]), 5)
         self.assertEqual(state["multipliers"]["mode"], "live_calibrated")
 
@@ -125,6 +131,21 @@ class TestWebServerApi(unittest.TestCase):
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/", timeout=5) as r:
             html = r.read().decode("utf-8")
             self.assertIn("Slayer Legend Farming Console", html)
+
+
+class TestDungeonControl(unittest.TestCase):
+    def test_rift_x10_plan_and_dry_run(self) -> None:
+        plan = build_rift_x10_plan(runs=10, estimated_clear_s=65.0, start_feathers=88)
+        self.assertEqual(plan["runs"], 10)
+        self.assertEqual(plan["feathers_required"], 10)
+        self.assertEqual(len(plan["steps"]), 30)
+        res = execute_rift_plan(plan, dry_run=True)
+        self.assertEqual(res["status"], "dry_run")
+        self.assertEqual(res["executed_steps"], 0)
+
+    def test_rift_plan_rejects_insufficient_feathers(self) -> None:
+        with self.assertRaises(ValueError):
+            build_rift_x10_plan(runs=10, start_feathers=5)
 
 
 if __name__ == "__main__":

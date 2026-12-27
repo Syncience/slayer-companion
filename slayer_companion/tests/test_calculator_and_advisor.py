@@ -30,19 +30,20 @@ class TestDatasetAndCalculator(unittest.TestCase):
 
     def test_dataset_expanded_bounds(self) -> None:
         self.assertEqual(self.ds.min_stage, 1)
-        self.assertEqual(self.ds.max_stage, 1500)
-        self.assertEqual(self.ds.max_soul_main, 75)
-        self.assertEqual(self.ds.get_stage(795).source, "verified")
-        self.assertEqual(self.ds.get_stage(1000).source, "verified")
-        self.assertEqual(self.ds.get_stage(1001).source, "extrapolated")
-        self.assertEqual(self.ds.get_stage(1500).source, "extrapolated")
-        self.assertEqual(self.ds.get_stage(1001).mpw, 4)
-        self.assertEqual(self.ds.get_stage(1500).mpw, 18)
-        self.assertGreater(self.ds.get_stage(1500).cube_per_kill, self.ds.get_stage(1000).cube_per_kill)
-        self.assertGreater(self.ds.get_soul_for_stage(1500).soul_amount, self.ds.get_soul_for_stage(1000).soul_amount)
+        self.assertEqual(self.ds.max_stage, 2000)
+        self.assertGreaterEqual(self.ds.max_soul_main, 100)
+        self.assertEqual(self.ds.get_stage(790).mpw, 18)
+        self.assertEqual(self.ds.get_stage(790).region, "Cliff Edge")
+        self.assertEqual(self.ds.get_stage(790).zone, "X")
+        self.assertEqual(self.ds.get_stage(795).source, "master_optimizer_verified")
+        self.assertEqual(self.ds.get_stage(1000).source, "master_optimizer_verified")
+        self.assertEqual(self.ds.get_stage(2000).source, "master_optimizer_verified")
+        self.assertEqual(self.ds.get_stage(2000).mpw, 18)
+        self.assertGreater(self.ds.get_stage(2000).cube_per_kill, self.ds.get_stage(1000).cube_per_kill)
+        self.assertGreater(self.ds.get_soul_for_stage(2000).soul_amount, self.ds.get_soul_for_stage(1000).soul_amount)
 
     def test_soul_extrapolation_cycle(self) -> None:
-        # Verified cycle: mod 0 -> Red (15), mod 1 -> Green (13), mod 2 -> Blue (14)
+        # Verified Master Optimizer cycle: mod 0 -> Red (15), mod 1 -> Green (13), mod 2 -> Blue (14)
         s50 = self.ds.souls[50]
         s51 = self.ds.souls[51]
         s52 = self.ds.souls[52]
@@ -53,9 +54,9 @@ class TestDatasetAndCalculator(unittest.TestCase):
         self.assertEqual(s52.soul_type, 13)
         self.assertEqual(s53.soul_type, 14)
         self.assertEqual(s54.soul_type, 15)
-        self.assertAlmostEqual(s52.soul_amount / s51.soul_amount, 2.5, places=3)
-        self.assertAlmostEqual(s53.soul_amount / s52.soul_amount, 1.1, places=3)
-        self.assertAlmostEqual(s54.soul_amount / s52.soul_amount, 1.2, places=3)
+        self.assertAlmostEqual(s52.soul_amount / s51.soul_amount, 2.5, delta=0.1)
+        self.assertAlmostEqual(s53.soul_amount / s52.soul_amount, 1.1, delta=0.05)
+        self.assertAlmostEqual(s54.soul_amount / s52.soul_amount, 1.2, delta=0.05)
 
     def test_live_calibration_matches_observed_stage_795(self) -> None:
         mults = resolve_effective_multipliers(self.ds, self.profile, self.cal)

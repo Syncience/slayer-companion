@@ -17,7 +17,7 @@
       </svg>
       <div>
         <h1>Slayer Legend Farming Console</h1>
-        <p class="subtitle">Live-Calibrated Stage Optimizer | Stages 1-1500 | Passive ADB Telemetry</p>
+        <p class="subtitle">Live-Calibrated Stage Optimizer | Stages 1-2000 | Passive ADB Telemetry</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -130,8 +130,8 @@
         <hr class="divider" />
 
         <div class="form-grid-3">
-          <label>Max Stage (1-1500)
-            <input id="profMaxStage" type="number" min="1" max="1500" value="795" />
+          <label>Max Stage (1-2000)
+            <input id="profMaxStage" type="number" min="1" max="2000" value="795" />
           </label>
           <label>Idle Time (min)
             <input id="profIdleMin" type="number" min="1" max="1440" value="300" />
@@ -141,7 +141,7 @@
             Use Live Calibration
           </label>
           <label>Ref Stage
-            <input id="calRefStage" type="number" min="1" max="1500" value="795" />
+            <input id="calRefStage" type="number" min="1" max="2000" value="795" />
           </label>
           <label>Live Gold / Kill
             <input id="calGold" type="number" step="any" />
@@ -220,7 +220,7 @@
         </div>
 
         <form id="historyForm" class="history-form">
-          <input id="histStage" type="number" min="1" max="1500" placeholder="Stage" required />
+          <input id="histStage" type="number" min="1" max="2000" placeholder="Stage" required />
           <input id="histTime" type="number" step="0.1" min="5" max="600" placeholder="Clear Time (s)" required />
           <input id="histNotes" type="text" placeholder="Notes (optional)" />
           <button class="btn btn-primary" type="submit">Log Run</button>
