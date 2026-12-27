@@ -26,10 +26,14 @@ from .models import (
 )
 from .synergy_engine import (
     LoadoutEvaluation,
+    MODE_PROFILES,
+    ModeSetupScore,
     RiftLoadout,
+    SetupBenchmarkStore,
     SkillStoneSpec,
     SynergyDatabase,
     compare_rift_loadouts,
+    evaluate_mode_loadout,
     evaluate_rift_loadout,
 )
 
@@ -40,11 +44,14 @@ __all__ = [
     "HistoryStore",
     "LiveCalibration",
     "LoadoutEvaluation",
+    "MODE_PROFILES",
+    "ModeSetupScore",
     "MpwBenchmark",
     "OfflineHuntResult",
     "PlayerProfile",
     "RiftLoadout",
     "SPIRIT_SKILL_BONUS",
+    "SetupBenchmarkStore",
     "SkillStoneSpec",
     "SlayerDataset",
     "SoulData",
@@ -55,6 +62,7 @@ __all__ = [
     "build_advisor_report",
     "compare_rift_loadouts",
     "compute_offline_hunt",
+    "evaluate_mode_loadout",
     "evaluate_rift_loadout",
     "evaluate_stage",
     "evaluate_stages",

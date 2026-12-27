@@ -455,3 +455,221 @@ def compare_rift_loadouts(
         "current": curr_eval.to_dict(),
         "candidates": [e.to_dict() for e in cand_evals],
     }
+
+
+# ---------------------------------------------------------------------------
+# Multi-Mode Setup Research & Persistent Benchmark Statistics (SL-04)
+# ---------------------------------------------------------------------------
+
+DEFAULT_BENCHMARK_PATH = Path(__file__).resolve().parents[2] / "data" / "setup_benchmarks.json"
+
+MODE_PROFILES: dict[str, dict[str, Any]] = {
+    "stage_farm": {
+        "label": "Stage Farming (Slot 1)",
+        "target_type": "aoe_mob",
+        "preferred_skills": {"Fulgurous", "Red Lightning", "Blizzard", "Supersonic", "Thunderbolt Slash", "Flame Wave", "Meditation", "Agile", "Speed Sword", "Earth's Will"},
+        "penalized_skills": {"Demon Hunt", "Wrath of Gods", "Dancing Waves", "Rage"},
+        "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Todd", "Luga", "Herh"},
+        "penalized_spirits": {"Loar", "Noah", "Sala", "Ark", "Bo"},
+        "require_dodge": False,
+        "speed_weight": 1.35,
+    },
+    "boss": {
+        "label": "Stage / Promotion Boss (Slot 2)",
+        "target_type": "single_boss",
+        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Meditation", "Blizzard", "Hellfire Slash", "Flame Slash", "Fire Blast", "Pillar of Fire", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current"},
+        "penalized_skills": {"Fulgurous", "Agile", "Mana's Blessing"},
+        "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
+        "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
+        "require_dodge": False,
+        "speed_weight": 1.0,
+    },
+    "dimensional_rift": {
+        "label": "Dimensional Rift (รอยแยกมิติ)",
+        "target_type": "single_boss",
+        "preferred_skills": {"Demon Hunt", "Blizzard", "Wrath of Gods", "Curved Blade", "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation", "Strong Current"},
+        "penalized_skills": {"Fulgurous", "Agile", "Todd", "Luga"},
+        "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
+        "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
+        "require_dodge": True,
+        "speed_weight": 1.0,
+    },
+    "closed_mine": {
+        "label": "Closed Mine (เหมืองปิด)",
+        "target_type": "aoe_rush",
+        "preferred_skills": {"Supersonic", "Agile", "Fulgurous", "Red Lightning", "Blizzard", "Lightning Body", "Thunderbolt Slash", "Meditation", "Speed Sword", "Earth's Will"},
+        "penalized_skills": {"Demon Hunt", "Dancing Waves", "Rage", "Wrath of Gods"},
+        "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Herh"},
+        "penalized_spirits": {"Loar", "Noah", "Sala", "Bo"},
+        "require_dodge": False,
+        "speed_weight": 1.65,
+    },
+    "forest_circulation": {
+        "label": "Forest of Circulation (ป่าแห่งการหมุนเวียน)",
+        "target_type": "aoe_mob",
+        "preferred_skills": {"Fulgurous", "Supersonic", "Red Lightning", "Blizzard", "Flame Wave", "Meditation", "Speed Sword", "Earth's Will", "Burning Sword", "Curved Blade"},
+        "penalized_skills": {"Demon Hunt", "Dancing Waves"},
+        "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Herh"},
+        "penalized_spirits": {"Loar", "Noah", "Bo"},
+        "require_dodge": False,
+        "speed_weight": 1.3,
+    },
+    "training_cave": {
+        "label": "Training Cave (ถ้ำฝึกฝน)",
+        "target_type": "aoe_rush",
+        "preferred_skills": {"Supersonic", "Fulgurous", "Red Lightning", "Blizzard", "Flame Wave", "Meditation", "Wrath of Gods", "Speed Sword", "Earth's Will", "Agile"},
+        "penalized_skills": {"Dancing Waves"},
+        "preferred_spirits": {"Mum", "Zappy", "Kart", "Radon", "Herh"},
+        "penalized_spirits": {"Todd", "Luga", "Bo"},
+        "require_dodge": False,
+        "speed_weight": 1.45,
+    },
+    "dragon_valley": {
+        "label": "Dragon Valley (หุบเขามังกร)",
+        "target_type": "single_boss",
+        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Meditation", "Blizzard", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Hellfire Slash"},
+        "penalized_skills": {"Fulgurous", "Agile"},
+        "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
+        "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
+        "require_dodge": False,
+        "speed_weight": 1.0,
+    },
+    "sleeping_flame": {
+        "label": "Shelter of Sleeping Flame (ที่พักพิงของเพลิงที่หลับใหล)",
+        "target_type": "single_boss",
+        "preferred_skills": {"Demon Hunt", "Wrath of Gods", "Meditation", "Blizzard", "Curved Blade", "Burning Sword", "Speed Sword", "Earth's Will", "Strong Current", "Dancing Waves"},
+        "penalized_skills": {"Fulgurous", "Agile"},
+        "preferred_spirits": {"Loar", "Sala", "Noah", "Radon", "Herh", "Ark"},
+        "penalized_spirits": {"Mum", "Zappy", "Kart", "Todd", "Luga"},
+        "require_dodge": True,
+        "speed_weight": 1.0,
+    },
+}
+
+
+@dataclass(slots=True)
+class ModeSetupScore:
+    mode: str
+    mode_label: str
+    loadout_name: str
+    score: float
+    filled_slots: int
+    max_slots: int
+    empty_slot_penalty: float
+    skill_fit_count: int
+    misaligned_skills: list[str]
+    spirit_fit_count: int
+    misaligned_spirits: list[str]
+    base_eval: dict[str, Any]
+    notes: list[str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def evaluate_mode_loadout(
+    db: SynergyDatabase,
+    loadout: RiftLoadout,
+    mode: str,
+    max_slots: int = 10,
+) -> ModeSetupScore:
+    """Evaluate a loadout specifically for its game mode (farm vs boss vs rush vs rift)."""
+    if mode not in MODE_PROFILES:
+        raise ValueError(f"Unsupported mode: {mode}")
+    prof = MODE_PROFILES[mode]
+    base = evaluate_rift_loadout(db, loadout)
+
+    skills = [s for s in loadout.skills if s and s != "EMPTY"]
+    filled = len(skills)
+    empty_slots = max(0, max_slots - filled)
+    empty_penalty = empty_slots * 0.12  # -12% per missing skill slot
+
+    if prof["target_type"] == "single_boss":
+        raw_score = base.dmg_per_min_index
+        if prof["require_dodge"] and not base.has_survival_dodge:
+            raw_score *= 0.90  # Risk of dying before timer ends
+    else:
+        # AoE / wave-clear mode: weight range, multi-target coverage, and speed/cooldown loop
+        aoe_index = 0.0
+        for sk in skills:
+            data = db.skills.get(sk)
+            if not data:
+                continue
+            cat = SKILL_CATEGORY_OVERRIDE.get(sk, "")
+            rng = float(data.get("range") or 3.0)
+            cd = max(0.5, float(data.get("cooldown") or 10.0))
+            if cat.startswith("active_"):
+                aoe_index += (rng * 1400.0) / (cd ** 0.55)
+            elif sk == "Agile":
+                aoe_index += 2400.0 * prof["speed_weight"]
+            elif sk == "Meditation":
+                aoe_index += 3600.0
+        raw_score = (base.basic_atk_index * 0.55 * prof["speed_weight"]) + (aoe_index * base.avg_spd_mult * max(0.5, base.mp_efficiency))
+
+    skill_fit = sum(1 for s in skills if s in prof["preferred_skills"])
+    misaligned_skills = [s for s in skills if s in prof["penalized_skills"]]
+
+    spirits = [s for s in loadout.spirits if s and s != "UNKNOWN"]
+    spirit_fit = sum(1 for s in spirits if s in prof["preferred_spirits"])
+    misaligned_spirits = [s for s in spirits if s in prof["penalized_spirits"]]
+
+    # Apply alignment adjustments
+    fit_mult = 1.0 + 0.03 * skill_fit - 0.04 * len(misaligned_skills)
+    if spirits:
+        fit_mult += 0.05 * spirit_fit - 0.06 * len(misaligned_spirits)
+    fit_mult = max(0.35, fit_mult * (1.0 - empty_penalty))
+
+    final_score = round(raw_score * fit_mult, 1)
+    notes: list[str] = []
+    if empty_slots > 0:
+        notes.append(f"{empty_slots} EMPTY skill slot(s) leaving significant power unused")
+    if misaligned_skills:
+        notes.append(f"Suboptimal skills for {mode}: {', '.join(misaligned_skills)}")
+    if misaligned_spirits:
+        notes.append(f"Suboptimal spirits for {mode}: {', '.join(misaligned_spirits)}")
+    if prof["require_dodge"] and not base.has_survival_dodge:
+        notes.append("Missing Dancing Waves survival dodge")
+
+    return ModeSetupScore(
+        mode=mode,
+        mode_label=prof["label"],
+        loadout_name=loadout.name,
+        score=final_score,
+        filled_slots=filled,
+        max_slots=max_slots,
+        empty_slot_penalty=round(empty_penalty * 100.0, 1),
+        skill_fit_count=skill_fit,
+        misaligned_skills=misaligned_skills,
+        spirit_fit_count=spirit_fit,
+        misaligned_spirits=misaligned_spirits,
+        base_eval=base.to_dict(),
+        notes=notes,
+    )
+
+
+class SetupBenchmarkStore:
+    """Persistent JSON history of multi-mode setup benchmark evaluations."""
+
+    def __init__(self, path: Path | None = None) -> None:
+        self.path = path or DEFAULT_BENCHMARK_PATH
+
+    def load(self) -> list[dict[str, Any]]:
+        if not self.path.exists():
+            return []
+        return json.loads(self.path.read_text(encoding="utf-8"))
+
+    def save_batch(self, entries: list[dict[str, Any]], append: bool = True) -> list[dict[str, Any]]:
+        existing = self.load() if append else []
+        merged = existing + entries
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
+        return merged
+
+    def latest_by_mode(self) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for item in self.load():
+            mode = str(item.get("mode", ""))
+            if mode:
+                out[mode] = item
+        return out
+

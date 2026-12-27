@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
+from pathlib import Path
 
 from slayer_companion.src.core import (
     RiftLoadout,
+    SetupBenchmarkStore,
     SkillStoneSpec,
     SynergyDatabase,
     compare_rift_loadouts,
+    evaluate_mode_loadout,
     evaluate_rift_loadout,
 )
 
@@ -75,6 +79,39 @@ class TestSynergyEngine(unittest.TestCase):
         self.assertTrue(any("Wrath of Gods" in n for n in res.stone_synergy_notes))
         self.assertTrue(any("Earth's Will" in n for n in res.stone_synergy_notes))
         self.assertGreater(len(res.synergy_graph), 4)
+
+    def test_mode_discrimination_and_empty_slot_penalty(self) -> None:
+        farm_set = RiftLoadout(
+            name="Farm",
+            skills=["Fulgurous", "Red Lightning", "Blizzard", "Supersonic", "Meditation", "Speed Sword", "Earth's Will", "Burning Sword", "Curved Blade", "Agile"],
+            spirits=["Mum", "Zappy", "Kart"],
+        )
+        incomplete_boss = RiftLoadout(
+            name="IncompleteBoss",
+            skills=["Demon Hunt", "Earth's Will", "Speed Sword", "Burning Sword", "Curved Blade", "Strong Current", "Meditation", "Blizzard"],
+            spirits=["Sala", "Loar", "Noah"],
+        )
+        full_boss = RiftLoadout(
+            name="FullBoss",
+            skills=["Demon Hunt", "Wrath of Gods", "Earth's Will", "Speed Sword", "Burning Sword", "Curved Blade", "Strong Current", "Meditation", "Blizzard", "Dancing Waves"],
+            spirits=["Sala", "Loar", "Noah"],
+        )
+        s_farm = evaluate_mode_loadout(self.db, farm_set, "stage_farm")
+        s_boss_on_farm = evaluate_mode_loadout(self.db, full_boss, "stage_farm")
+        self.assertGreater(s_farm.score, s_boss_on_farm.score)
+
+        s_inc = evaluate_mode_loadout(self.db, incomplete_boss, "boss")
+        s_full = evaluate_mode_loadout(self.db, full_boss, "boss")
+        self.assertEqual(s_inc.filled_slots, 8)
+        self.assertGreater(s_full.score, s_inc.score)
+
+    def test_setup_benchmark_store_persistence(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            store = SetupBenchmarkStore(path=Path(td) / "bench.json")
+            store.save_batch([{"mode": "boss", "current_score": 100.0, "optimal_score": 140.0}])
+            latest = store.latest_by_mode()
+            self.assertIn("boss", latest)
+            self.assertEqual(latest["boss"]["optimal_score"], 140.0)
 
 
 if __name__ == "__main__":
