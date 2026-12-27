@@ -1,7 +1,7 @@
 ---
 id: adventure-dungeons
 title: Adventure Dungeons & Battle Settings Guide
-description: Practical loadout guide for every Aslan Dungeon in Slayer Legend - Dimensional Rift, Closed Mine, Forest of Circulation, Training Cave, Shelter of Sleeping Flame, Dragon Valley, and Companion Fight elemental counters.
+description: Universal loadout guide for all Aslan dungeons (Dimensional Rift, Closed Mine, Forest of Circulation, Training Cave, Shelter of Sleeping Flame, Dragon Valley) with Starter to Endgame setups and Companion elemental counters.
 tags:
   - guides
   - dungeons
@@ -14,58 +14,61 @@ date: 2026-12-27
 
 # Adventure Dungeons & Battle Settings Guide
 
-Each dungeon on the **Aslan** map (`Adventure -> Dungeon`) saves its own **Battle settings** snapshot: 10 skills, 3 Accompanying Spirits, 3 Skill Stones, 1 Beast Skill, 1 Familiar Skill, and Slayer Promotion options. Matching each dungeon to its real objective (**Single-Target Boss** vs **AoE Speed Rush** vs **EXP Waves**) yields far higher rewards than copying one generic build everywhere.
+Each dungeon on the **Aslan** map (`Adventure -> Dungeon`) stores its own **Battle settings** snapshot: 10 skills, 3 Accompanying Spirits, 3 Skill Stones, 1 Beast Skill, 1 Familiar Skill, and Slayer Promotion options. Matching each dungeon to its real objective (**Single-Target Boss** vs **AoE Speed Rush** vs **EXP Waves**) yields dramatically higher rewards than reusing a single preset everywhere.
 
-![English Aslan Dungeon map showing Dragon Valley, Shelter of Sleeping flame, Dimensional Rift, Closed Mine, Forest of Circulation, Kingdom of Aslan, and Training Cave](/images/content/guides/dungeons-aslan-map.jpg)
+![Aslan Dungeon map showing Dragon Valley, Shelter of Sleeping flame, Dimensional Rift, Closed Mine, Forest of Circulation, Kingdom of Aslan, and Training Cave](/images/guides/dungeons-aslan-map.jpg)
 
-## Important: How the Dungeon "Battle settings" Snapshot Works
+## How the "Battle settings" Snapshot Works
 
-![English Dimensional Rift Battle settings snapshot screen showing Skills, Spirits, Skill Stones, Beast Skill, Familiar Skill, and the orange save icon](/images/content/guides/rift-battle-setup.jpg)
+![Dimensional Rift Battle settings snapshot screen showing Skills, Spirits, Skill Stones, Beast Skill, Familiar Skill, and the orange save icon](/images/guides/rift-battle-setup.jpg)
 
-- The **Battle settings** screen is a **saved snapshot**, not a live inline editor. Tapping individual slots directly will not open a picker.
-- To update a dungeon cleanly:
-  1. First equip the desired **Skills**, **Spirits**, **Skill Stones**, **Beast**, and **Familiar** on your main screen.
-  2. Open the target dungeon and tap **Battle settings**.
-  3. Tap the **orange download/save icon** in the top-right corner to snapshot your current active loadout into that dungeon.
-  4. Remember to switch your main character back to your **Stage Farming Preset** afterward!
+The **Battle settings** popup is a **saved snapshot**, not an inline slot editor. Tapping individual icons inside it will not open pickers.
 
-## Mode-by-Mode Loadout Cheat Sheet
+1. First equip your desired **Skills**, **Spirits**, **Skill Stones**, **Beast**, and **Familiar** on the main screen.
+2. Open the dungeon lobby and tap **Battle settings**.
+3. Tap the **orange download/save icon** in the top-right corner to lock that snapshot into the dungeon.
+4. Switch your main Slayer back to your **Stage Farming Preset** afterward.
 
-| Dungeon | Encounter Type | Best Skills Focus | Best Spirits | Best Familiar | Best Beast |
-|---------|----------------|-------------------|--------------|---------------|------------|
-| **Dimensional Rift** | Single-Target Boss (`x1 / x5 / x10` feathers) | `Demon Hunt`, `Wrath of Gods`, `Blizzard`, `Strong Current`, `Dancing Waves`, `Meditation`, `Curved Blade`, `Burning Sword`, `Speed Sword`, `Earth's Will` | **Sala + Loar + Noah** | **Ti-Ku-Na** (or **Hi-Ku-Na**) | **Rift Rune Golem** (or Draco) |
-| **Closed Mine** | AoE Rush (box hunting) | `Supersonic`, `Red Lightning`, `Agile`, `Blizzard`, `Lightning Stroke`, `Meditation`, `Earth's Will`, `Speed Sword`, `Burning Sword` | **Zappy + Herh + Mum** | **Je-Pe-Mus / Je-Pe-Rion** | **Golden Bat** or **Draco of Wind** |
-| **Forest of Circulation** | AoE Mob Waves | `Supersonic`, `Fulgurous`, `Red Lightning`, `Blizzard`, `Meditation`, `Flame Wave`, `Speed Sword`, `Curved Blade`, `Burning Sword`, `Earth's Will` | **Zappy + Herh + Mum** | **Je-Pe-Mus** | **Golden Bat** |
-| **Training Cave** | EXP Wave Rush | Wide AoE (`Supersonic`, `Red Lightning`, `Fulgurous`, `Blizzard`) + `Meditation` + `2x EXP` Promotion options | **Mum + Zappy + Luga** | **Ti-Pe-Mus / Je-Pe-Mus** | **Golden Bat** |
-| **Shelter of Sleeping flame** | Single-Target Boss | `Demon Hunt`, `Wrath of Gods`, `Blizzard`, `Hellfire Slash`, `Rave`, `Meditation`, `Curved Blade`, `Burning Sword`, `Speed Sword`, `Earth's Will` | **Sala + Loar + Noah** | **Hi-Ku-Na / Hi-Ku-Reo** | **Shadow Wolf** or **Draco of Fire** |
-| **Dragon Valley** *(seasonal/rotating)* | Single-Target Boss | Same core boss shell as Sleeping Flame (`Wrath of Gods + Rave + Demon Hunt`) | **Sala + Loar + Noah** | **Hi-Ku-Na / Ti-Ku-Na** | **Draco of Fire / Water** |
+## Dungeon Categories & Recommended Setups
 
-## Dimensional Rift: Key Optimization Notes
+| Dungeon | Category | Core Spirits | Core Familiar | Core Beast | Main Goal |
+|---------|----------|--------------|---------------|------------|-----------|
+| **Dimensional Rift** | Single-Target Boss (`x1 / x5 / x10`) | **Sala + Loar + Noah** | **Ti-Ku-Na** / **Hi-Ku-Na** | **Rift Rune Golem** or **Draco** | Survive & maximize 60s boss DMG |
+| **Closed Mine** | AoE Box Rush | **Zappy + Herh + Mum** | **Je-Pe-Mus** | **Golden Bat** / **Draco of Wind** | Max clear speed for boxes |
+| **Forest of Circulation** | AoE Wave Clear | **Zappy + Herh + Mum** | **Je-Pe-Mus** | **Golden Bat** | Safe, sustained AoE clearing |
+| **Training Cave** | EXP Wave Rush | **Mum + Zappy + Luga** | **Je-Pe-Mus / Ti-Pe-Mus** | **Golden Bat** | Fast waves + `Luga` / `2x EXP` promo rolls |
+| **Shelter of Sleeping flame** | Single-Target Boss | **Sala + Loar + Noah** | **Hi-Ku-Na** / **Ti-Ku-Na** | **Draco of Fire** / **Shadow Wolf** | High burst vs dragon boss |
+| **Dragon Valley** *(rotating/seasonal)* | Single-Target Boss | **Sala + Loar + Noah** | **Hi-Ku-Na** / **Ti-Ku-Na** | **Draco of Fire / Water** | Peak 60s burst when event is open |
 
-1. **Spirits matter more than minor skill tweaks:** On a live `10/10` Rift skill bar, swapping mob/utility spirits (`Herh / Noah / Ark`) to the pure boss trio (**`Sala + Loar + Noah`**) delivered **+57.79%** simulated DMG/min while keeping `Dancing Waves` dodge active.
-2. **Use Native `x1 / x5 / x10` Runs Carefully:** Always verify your damage and survival on a single run (`x1`) before committing `x10` feathers.
-3. **Never Leave Dungeon Beast Slots Empty:** Even a standard beast adds free **Owned ATK/HP** synergy and active combat triggers. Double-check **Closed Mine** and **Dimensional Rift** snapshots regularly after unlocking new beasts.
+## 3-Tier Progression Guide (If You Are Missing Endgame Pieces)
 
-## Companion Fight Presets (Slots 3-5)
+| Tier | Boss / Rift Skills | AoE Dungeon Skills (`Mine` / `Forest` / `Cave`) | Spirit Substitutes | Beast Substitutes |
+|------|--------------------|-------------------------------------------------|--------------------|-------------------|
+| **Starter** | `Fire Sword`, `Curved Blade`, `Burning Sword`, `Giga Impact`, `Blizzard`, `Speed Sword`, `Earth's Will`, `Dancing Waves` | `Fulgurous`, `Red Lightning`, `Flame Wave`, `Agile`, `Blizzard`, `Speed Sword`, `Earth's Will` | Best available unlocked ATK/boss spirits | `Gray Wolf` (Boss) / any `Flying` bat (AoE) |
+| **Mid-Game** | Add `Demon Hunt`, `Meditation`, `Strong Current` | Add `Supersonic`, `Thunderbolt Slash`, `Meditation` | Move toward `Sala` / `Loar` / `Noah` (Boss) and `Zappy` / `Mum` (AoE) | `Shadow Wolf` (Boss) / `Golden Bat` (AoE) |
+| **Endgame** | Add **`Wrath of Gods`** + **`Rave`** *(+ **`Mantra`** 0 slots)* | Pair Wind `A/B` stones + `Je-Pe-Mus` + `Meditation` | Exact trio: **`Sala + Loar + Noah`** (Boss) / **`Zappy + Herh + Mum`** (AoE) | **`Draco of Fire/Water`** or **`Rift Rune Golem`** (Rift) |
 
-If you use **Preset 1** for **Stage Farming** and **Preset 2** for **General Bossing**, your remaining three presets (**3, 4, and 5**) fit elemental **Companion Fights** cleanly:
+## Companion Fight Presets (Elemental Counter Blueprint)
 
-| Preset Slot | Theme | Ideal Opponents | Recommended Core Skills |
-|-------------|-------|-----------------|-------------------------|
+If **Preset 1** is your **Stage Farming** bar and **Preset 2** is your **General Boss** bar, dedicate **Presets 3-5** to **Companion Fights** and elemental bosses:
+
+| Preset | Elemental Theme | Best Opponents | Core Skills Blueprint |
+|--------|-----------------|----------------|-----------------------|
 | **Preset 3** | **Fire / Earth Burst** | Wind & Earth bosses | `Wrath of Gods`, `Rave`, `Demon Hunt`, `Hellfire Slash`, `Burning Sword`, `Fire Sword`, `Fire Blast`, `Lightning Body`, `Flowing Blade`, `Speed Sword` |
-| **Preset 4** | **Water / Survival** | Hard-hitting Fire / **Miho** bosses | `Wrath of Gods`, `Rave`, `Demon Hunt`, `Blizzard`, `Dancing Waves`, `Strong Current`, `Meditation`, `Earth's Will`, `Speed Sword`, `Burning Sword` |
-| **Preset 5** | **Wind / High-Speed Burst** | Water / **Luna** & fast-burst trials | `Wrath of Gods`, `Rave`, `Supersonic`, `Red Lightning`, `Thunderbolt Slash`, `Lightning Body`, `Speed Sword`, `Earth's Will`, `Curved Blade`, `Meditation` |
+| **Preset 4** | **Water / Survival** | Heavy-hitting Fire / **Miho** bosses | `Wrath of Gods`, `Rave`, `Demon Hunt`, `Blizzard`, `Dancing Waves`, `Strong Current`, `Meditation`, `Earth's Will`, `Speed Sword`, `Burning Sword` |
+| **Preset 5** | **Wind / Speed Burst** | Water / **Luna** & fast DPS checks | `Wrath of Gods`, `Rave`, `Supersonic`, `Red Lightning`, `Thunderbolt Slash`, `Lightning Body`, `Speed Sword`, `Earth's Will`, `Curved Blade`, `Meditation` |
 
-## Common Mistakes to Avoid
+## Quick Optimization Checklist & Common Pitfalls
 
-- **Bringing `Zappy`, `Mum`, or `Kart` into Boss/Rift:** Those spirits only trigger on normal monsters and add zero DPS to bosses.
-- **Bringing `Rave` or `Demon Hunt` into `18 MPW` Stage Farming:** High-cooldown single-target skills slow down wave clears dramatically.
-- **Triple HP-Drain in `Forest of Circulation`:** Running `Warrior Burn + Lightning Body + Rage` without `Meditation` or `Blizzard` causes unstable uptime and deaths.
+- **Always test `x1` before `x10` in Dimensional Rift:** Verify you survive the full timer and beat your previous benchmark before spending `10` feathers at once.
+- **Avoid mob-only spirits on bosses:** `Zappy`, `Mum`, and `Kart` trigger on normal monsters and contribute **zero DPS** in single-target boss fights.
+- **Avoid triple HP-drain in Forest of Circulation:** Running `Warrior Burn + Lightning Body + Rage` without `Meditation` or `Blizzard` risks dying mid-wave.
+- **Never leave dungeon Beast slots empty:** Even a basic unlocked beast adds passive Owned ATK/HP stats and useful combat triggers.
 
-## Related Tools & Guides
+## Related Guides & Tools
 
 - [Battle Loadouts Tool](/battle-loadouts)
 - [Spirit Information](/spirits/information)
-- [Skill Sub-Systems & Immortal Skills](/guides/skill-synergy-and-immortal-skills)
 - [Beasts System Guide](/guides/beasts-guide)
+- [Familiar Guide](/guides/familiars-guide)
 - [Farming Strategies](/resources/farming)
