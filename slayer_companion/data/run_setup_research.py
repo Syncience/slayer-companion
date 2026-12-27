@@ -40,6 +40,16 @@ LEVELS = {
     "Flame Wave": 16,
     "Thunderbolt Slash": 16,
     "Lightning Stroke": 18,
+    "Rave": 1,
+    "Mantra": 1,
+}
+
+SPIRIT_LEVELS = {
+    "Sala": 100,
+    "Loar": 99,
+    "Noah": 98,
+    "Herh": 98,
+    "Ark": 98,
 }
 
 
@@ -62,6 +72,11 @@ def run_research(out_path: Path | None = None) -> list[dict]:
         SkillStoneSpec("Fire", "Time", "B"),
         SkillStoneSpec("Earth", "Heat", "A"),
     ]
+    sf_stones = [
+        SkillStoneSpec("Water", "Cooldown", "A"),
+        SkillStoneSpec("Water", "Time", "A"),
+        SkillStoneSpec("Fire", "Heat", "A"),
+    ]
 
     cases = [
         {
@@ -73,9 +88,11 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Supersonic", "Meditation", "Fulgurous", "Speed Sword", "Flame Wave"],
                 skill_levels=LEVELS,
                 spirits=["Zappy", "Mum", "Todd"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Wind",
                 familiar_name="Je-Pe-Rion",
                 stones=wind_a3,
+                mantra_level=1,
             ),
             "optimal": RiftLoadout(
                 name="Optimal Stage Farm (Agile for Rage)",
@@ -83,11 +100,13 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Supersonic", "Meditation", "Fulgurous", "Speed Sword", "Thunderbolt Slash"],
                 skill_levels=LEVELS,
                 spirits=["Zappy", "Mum", "Todd"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Wind",
                 familiar_name="Je-Pe-Rion",
                 stones=wind_a3,
+                mantra_level=1,
             ),
-            "swaps": "Swap Rage -> Agile (move speed) & Flame Wave -> Thunderbolt Slash on 18 MPW",
+            "swaps": "Swap Rage -> Agile (move speed) & Flame Wave -> Thunderbolt Slash on 18 MPW; do NOT equip Rave here",
         },
         {
             "mode": "boss",
@@ -98,46 +117,54 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Curved Blade", "Strong Current", "Meditation", "Blizzard"],
                 skill_levels=LEVELS,
                 spirits=["Herh", "Noah", "Ark"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Earth",
                 familiar_name="Ti-Ku-Na",
                 stones=rift_stones,
+                mantra_level=1,
             ),
             "optimal": RiftLoadout(
-                name="Fill 2 Empty Slots (WoG + Hellfire/Waves + Sala)",
+                name="Fill 2 Empty Slots (WoG + Rave + Sala/Loar/Noah)",
                 skills=["Wrath of Gods", "Earth's Will", "Demon Hunt", "Speed Sword", "Burning Sword",
-                        "Curved Blade", "Strong Current", "Meditation", "Blizzard", "Dancing Waves"],
+                        "Curved Blade", "Strong Current", "Meditation", "Blizzard", "Rave"],
                 skill_levels=LEVELS,
                 spirits=["Sala", "Loar", "Noah"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Earth",
                 familiar_name="Ti-Ku-Na",
                 stones=rift_stones,
+                mantra_level=1,
             ),
-            "swaps": "Fill Slot 1 -> Wrath of Gods & Slot 10 -> Dancing Waves/Hellfire Slash; spirits -> Sala (Lv100) + Loar + Noah",
+            "swaps": "Fill Slot 1 -> Wrath of Gods & Slot 10 -> Rave (Lv.1); spirits -> Sala (Lv.100) + Loar (Lv.99) + Noah (Lv.98)",
         },
         {
             "mode": "dimensional_rift",
             "slot_label": "Dimensional Rift (รอยแยกมิติ)",
             "current": RiftLoadout(
-                name="Current Rift (Skills Optimal, Spirits Check)",
+                name="Current Rift (10/10, Herh/Noah/Ark)",
                 skills=["Demon Hunt", "Strong Current", "Wrath of Gods", "Curved Blade", "Blizzard",
                         "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation"],
                 skill_levels=LEVELS,
                 spirits=["Herh", "Noah", "Ark"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Earth",
                 familiar_name="Ti-Ku-Na",
                 stones=rift_stones,
+                mantra_level=1,
             ),
             "optimal": RiftLoadout(
-                name="Same 10 Skills + Sala Lv.100 / Loar",
+                name="Keep All 10 Skills + Sala100/Loar99/Noah98",
                 skills=["Demon Hunt", "Strong Current", "Wrath of Gods", "Curved Blade", "Blizzard",
                         "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation"],
                 skill_levels=LEVELS,
                 spirits=["Sala", "Loar", "Noah"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Earth",
                 familiar_name="Ti-Ku-Na",
                 stones=rift_stones,
+                mantra_level=1,
             ),
-            "swaps": "Keep all 10 Skills + Ti-Ku-Na + Stones! Test swapping Ark/Herh -> Sala (Lv100) + Loar (Lv98)",
+            "swaps": "Keep all 10 Skills (Strong Current & Dancing Waves intact)! Swap Spirits -> Sala (Lv.100) + Loar (Lv.99) + Noah (Lv.98). Note: Strong Current -> Rave Lv.1 hurts (-8.95%); Dancing Waves -> Rave Lv.1 (+106.3%) only if dodge not needed",
         },
         {
             "mode": "closed_mine",
@@ -148,9 +175,11 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Lightning Stroke", "Earth's Will", "Speed Sword", "Meditation", "Burning Sword"],
                 skill_levels=LEVELS,
                 spirits=["Zappy", "Herh", "Mum"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Wind",
                 familiar_name="Je-Pe-Rion",
                 stones=wind_a3,
+                mantra_level=1,
             ),
             "optimal": RiftLoadout(
                 name="Add Fulgurous + Equip Wind Drago Beast",
@@ -158,11 +187,13 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Thunderbolt Slash", "Earth's Will", "Speed Sword", "Meditation", "Burning Sword"],
                 skill_levels=LEVELS,
                 spirits=["Zappy", "Herh", "Mum"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Wind",
                 familiar_name="Je-Pe-Rion",
                 stones=wind_a3,
+                mantra_level=1,
             ),
-            "swaps": "Equip EMPTY Beast Skill slot -> Wind Drago! Swap Warrior Burn -> Fulgurous & Lightning Stroke -> Thunderbolt Slash",
+            "swaps": "Equip EMPTY Beast Skill slot -> Wind Drago (ดราโกแห่งลม)! Current 10 skills already beat swap slightly",
         },
         {
             "mode": "forest_circulation",
@@ -173,9 +204,11 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Pillar of Fire", "Lightning Body", "Rage", "Burning Sword", "Earth's Will"],
                 skill_levels=LEVELS,
                 spirits=["Zappy", "Ark", "Mum"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Wind",
                 familiar_name="Je-Ku-Rion",
                 stones=wind_a3,
+                mantra_level=1,
             ),
             "optimal": RiftLoadout(
                 name="Add Meditation + Blizzard + Fulgurous + Herh",
@@ -183,9 +216,11 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Blizzard", "Meditation", "Burning Sword", "Earth's Will", "Flame Wave"],
                 skill_levels=LEVELS,
                 spirits=["Zappy", "Herh", "Mum"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Wind",
                 familiar_name="Je-Ku-Rion",
                 stones=wind_a3,
+                mantra_level=1,
             ),
             "swaps": "Swap double-HP-drain (Warrior Burn + Lightning Body + Rage) -> Meditation + Blizzard + Fulgurous; Ark -> Herh",
         },
@@ -198,9 +233,11 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Curved Blade", "Lightning Body", "Meditation", "Rage", "Burning Sword"],
                 skill_levels=LEVELS,
                 spirits=["Sala", "Ark", "Luga"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Earth",
                 familiar_name="Ti-Ku-Rion",
                 stones=cave_stones,
+                mantra_level=1,
             ),
             "optimal": RiftLoadout(
                 name="Add Wide AoE for Multi-Mob Waves",
@@ -208,11 +245,71 @@ def run_research(out_path: Path | None = None) -> list[dict]:
                         "Curved Blade", "Blizzard", "Meditation", "Fulgurous", "Burning Sword"],
                 skill_levels=LEVELS,
                 spirits=["Mum", "Zappy", "Luga"],
+                spirit_levels=SPIRIT_LEVELS,
                 familiar_element="Earth",
                 familiar_name="Ti-Ku-Rion",
                 stones=cave_stones,
+                mantra_level=1,
             ),
             "swaps": "Keep Luga + 2x EXP Promo options! Swap Demon Hunt/Giga -> Supersonic/Red Lightning/Fulgurous for faster XP waves",
+        },
+        {
+            "mode": "dragon_valley",
+            "slot_label": "Dragon Valley (หุบเขามังกร - Ended/Closed)",
+            "current": RiftLoadout(
+                name="Event Closed (Reference Boss Template)",
+                skills=["Burning Sword", "Demon Hunt", "Blizzard", "Wrath of Gods", "Curved Blade",
+                        "Hellfire Slash", "Warrior Burn", "Meditation", "Speed Sword", "Earth's Will"],
+                skill_levels=LEVELS,
+                spirits=["Sala", "Noah", "Loar"],
+                spirit_levels=SPIRIT_LEVELS,
+                familiar_element="Fire",
+                familiar_name="Hi-Ku-Reo",
+                stones=sf_stones,
+                mantra_level=1,
+            ),
+            "optimal": RiftLoadout(
+                name="Recommended Reopen Build (Rave + WoG)",
+                skills=["Burning Sword", "Demon Hunt", "Blizzard", "Wrath of Gods", "Curved Blade",
+                        "Hellfire Slash", "Rave", "Meditation", "Speed Sword", "Earth's Will"],
+                skill_levels=LEVELS,
+                spirits=["Sala", "Noah", "Loar"],
+                spirit_levels=SPIRIT_LEVELS,
+                familiar_element="Fire",
+                familiar_name="Hi-Ku-Reo",
+                stones=sf_stones,
+                mantra_level=1,
+            ),
+            "swaps": "Live status: หุบเขามังกรสิ้นสุดแล้ว (ended/closed). When open, use Warrior Burn -> Rave with Sala/Loar/Noah",
+        },
+        {
+            "mode": "sleeping_flame",
+            "slot_label": "Shelter of Sleeping Flame (ที่พักพิงของเพลิงที่หลับใหล)",
+            "current": RiftLoadout(
+                name="Live Audited (Sala100/Noah98/Loar99, Hi-Ku-Reo)",
+                skills=["Burning Sword", "Demon Hunt", "Blizzard", "Wrath of Gods", "Curved Blade",
+                        "Hellfire Slash", "Warrior Burn", "Meditation", "Speed Sword", "Earth's Will"],
+                skill_levels=LEVELS,
+                spirits=["Sala", "Noah", "Loar"],
+                spirit_levels=SPIRIT_LEVELS,
+                familiar_element="Fire",
+                familiar_name="Hi-Ku-Reo",
+                stones=sf_stones,
+                mantra_level=1,
+            ),
+            "optimal": RiftLoadout(
+                name="Upgrade: Warrior Burn -> Rave (or Dancing Waves)",
+                skills=["Burning Sword", "Demon Hunt", "Blizzard", "Wrath of Gods", "Curved Blade",
+                        "Hellfire Slash", "Rave", "Meditation", "Speed Sword", "Earth's Will"],
+                skill_levels=LEVELS,
+                spirits=["Sala", "Noah", "Loar"],
+                spirit_levels=SPIRIT_LEVELS,
+                familiar_element="Fire",
+                familiar_name="Hi-Ku-Reo",
+                stones=sf_stones,
+                mantra_level=1,
+            ),
+            "swaps": "Spirits (Sala100+Noah98+Loar99), Hi-Ku-Reo, Shadow Wolf & 2x33% Extra ATK already optimal! Swap Warrior Burn -> Rave",
         },
     ]
 
@@ -231,7 +328,7 @@ def run_research(out_path: Path | None = None) -> list[dict]:
             "optimal_score": opt_s.score,
             "delta_pct": delta,
             "verdict": verdict,
-            "current_key_setup": f"Familiar={c['current'].familiar_name}; Spirits={','.join(c['current'].spirits)}; Skills={len(c['current'].skills)}",
+            "current_key_setup": f"Familiar={c['current'].familiar_name}; Spirits={','.join(c['current'].spirits)}; Skills={len(c['current'].skills)}; Mantra=Lv.{c['current'].mantra_level}",
             "recommended_swaps": c["swaps"],
             "synergy_notes": " | ".join(curr_s.notes) if curr_s.notes else "Strong synergy alignment",
             "current_skills": c["current"].skills,
@@ -243,10 +340,89 @@ def run_research(out_path: Path | None = None) -> list[dict]:
     return entries
 
 
+def print_immortal_and_rift_matrix() -> None:
+    from slayer_companion.src.core import evaluate_rift_loadout
+
+    db = SynergyDatabase()
+    rift_stones = [
+        SkillStoneSpec("Water", "Cooldown", "B"),
+        SkillStoneSpec("Earth", "Time", "A"),
+        SkillStoneSpec("Earth", "Heat", "A"),
+    ]
+    base_rift = ["Demon Hunt", "Strong Current", "Wrath of Gods", "Curved Blade", "Blizzard",
+                 "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation"]
+    rave_rift = ["Demon Hunt", "Rave", "Wrath of Gods", "Curved Blade", "Blizzard",
+                 "Burning Sword", "Dancing Waves", "Speed Sword", "Earth's Will", "Meditation"]
+
+    print("\n=== Dimensional Rift Candidate Comparison (Mantra Lv.1 active) ===")
+    rift_cands = [
+        ("Current (10sk + Herh/Noah/Ark)", base_rift, ["Herh", "Noah", "Ark"]),
+        ("10sk + Sala100/Loar99/Noah98", base_rift, ["Sala", "Loar", "Noah"]),
+        ("Rave Lv.1 (rep StrongCur) + Herh/Noah/Ark", rave_rift, ["Herh", "Noah", "Ark"]),
+        ("Rave Lv.1 (rep StrongCur) + Sala100/Loar99/Noah98", rave_rift, ["Sala", "Loar", "Noah"]),
+        ("Rave Lv.1 (rep DancingWaves) + Sala100/Loar99/Noah98", [s if s != "Dancing Waves" else "Rave" for s in base_rift], ["Sala", "Loar", "Noah"]),
+    ]
+    base_score = None
+    for name, sks, sps in rift_cands:
+        ev = evaluate_rift_loadout(db, RiftLoadout(
+            name=name, skills=sks, skill_levels=LEVELS, spirits=sps,
+            spirit_levels=SPIRIT_LEVELS, familiar_element="Earth", familiar_name="Ti-Ku-Na",
+            stones=rift_stones, mantra_level=1,
+        ))
+        if base_score is None:
+            base_score = ev.dmg_per_min_index
+        delta = (ev.dmg_per_min_index / base_score - 1.0) * 100.0
+        print(f"  {name:<55} DMG/min={ev.dmg_per_min_index:>10,.1f} ({delta:+6.2f}%) dodge={ev.has_survival_dodge}")
+
+    print("\n=== Slot 2 Boss (8/10 -> 10/10) With Rave vs Dancing Waves (Mantra Lv.1) ===")
+    s2_base = ["Earth's Will", "Demon Hunt", "Speed Sword", "Burning Sword",
+               "Curved Blade", "Strong Current", "Meditation", "Blizzard"]
+    s2_cands = [
+        ("Current 8/10 (2 EMPTY)", s2_base, ["Herh", "Noah", "Ark"]),
+        ("10/10 (+WoG +Dancing Waves, Herh/Noah/Ark)", s2_base + ["Wrath of Gods", "Dancing Waves"], ["Herh", "Noah", "Ark"]),
+        ("10/10 (+WoG +Rave Lv.1, Herh/Noah/Ark)", s2_base + ["Wrath of Gods", "Rave"], ["Herh", "Noah", "Ark"]),
+        ("10/10 (+WoG +Rave Lv.1, Sala/Loar/Noah)", s2_base + ["Wrath of Gods", "Rave"], ["Sala", "Loar", "Noah"]),
+    ]
+    s2_ref = None
+    for name, sks, sps in s2_cands:
+        sc = evaluate_mode_loadout(db, RiftLoadout(
+            name=name, skills=sks, skill_levels=LEVELS, spirits=sps,
+            spirit_levels=SPIRIT_LEVELS, familiar_element="Earth", familiar_name="Ti-Ku-Na",
+            stones=rift_stones, mantra_level=1,
+        ), "boss")
+        if s2_ref is None:
+            s2_ref = sc.score
+        print(f"  {name:<48} score={sc.score:>10,.1f} ({(sc.score/s2_ref - 1)*100:+6.2f}%)")
+
+    print("\n=== Rave Lv.1-5 Scaling (Rift, Sala100/Loar99/Noah98, Mantra Lv.1) ===")
+    ref_no_rave = evaluate_rift_loadout(db, RiftLoadout(
+        name="NoRave", skills=base_rift, skill_levels=LEVELS, spirits=["Sala", "Loar", "Noah"],
+        spirit_levels=SPIRIT_LEVELS, familiar_element="Earth", stones=rift_stones, mantra_level=1,
+    )).dmg_per_min_index
+    for lv in range(1, 6):
+        lv_map = dict(LEVELS, Rave=lv)
+        ev = evaluate_rift_loadout(db, RiftLoadout(
+            name=f"Rave Lv.{lv}", skills=rave_rift, skill_levels=lv_map, spirits=["Sala", "Loar", "Noah"],
+            spirit_levels=SPIRIT_LEVELS, familiar_element="Earth", stones=rift_stones, mantra_level=1,
+        ))
+        print(f"  Rave Lv.{lv} (echo {60+10*lv:>3}%): DMG/min={ev.dmg_per_min_index:>10,.1f} ({(ev.dmg_per_min_index/ref_no_rave - 1)*100:+6.2f}% vs Strong Current)")
+
+    print("\n=== Mantra Lv.1-5 Scaling (Global Passive, 0 Slots Used) ===")
+    ref_m0 = evaluate_rift_loadout(db, RiftLoadout(
+        name="M0", skills=rave_rift, skill_levels=LEVELS, spirits=["Sala", "Loar", "Noah"],
+        spirit_levels=SPIRIT_LEVELS, familiar_element="Earth", stones=rift_stones, mantra_level=0,
+    )).dmg_per_min_index
+    for lv in range(1, 6):
+        ev = evaluate_rift_loadout(db, RiftLoadout(
+            name=f"M{lv}", skills=rave_rift, skill_levels=LEVELS, spirits=["Sala", "Loar", "Noah"],
+            spirit_levels=SPIRIT_LEVELS, familiar_element="Earth", stones=rift_stones, mantra_level=lv,
+        ))
+        print(f"  Mantra Lv.{lv} (+{20+10*lv:>2}% ATK & HP): DMG/min={ev.dmg_per_min_index:>10,.1f} ({(ev.dmg_per_min_index/ref_m0 - 1)*100:+6.2f}% vs No Mantra)")
+
+
 if __name__ == "__main__":
     results = run_research()
     for r in results:
-        print(f"[{r['verdict']:<19}] {r['slot_label']:<42} curr={r['current_score']:>10,.1f}  opt={r['optimal_score']:>10,.1f}  delta={r['delta_pct']:+6.1f}%")
+        print(f"[{r['verdict']:<19}] {r['slot_label']:<48} curr={r['current_score']:>10,.1f}  opt={r['optimal_score']:>10,.1f}  delta={r['delta_pct']:+6.1f}%")
         print(f"    -> {r['recommended_swaps']}")
-        if r["synergy_notes"]:
-            print(f"    note: {r['synergy_notes']}")
+    print_immortal_and_rift_matrix()
