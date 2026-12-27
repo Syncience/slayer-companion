@@ -50,8 +50,10 @@ function renderAdb(adb) {
   const startBtn = document.getElementById("startAdbBtn");
   const stopBtn = document.getElementById("stopAdbBtn");
 
-  dot.className = "status-dot" + (adb.connected ? " online" : "");
-  const stateLabel = adb.running
+  dot.className = "status-dot" + (adb.connected && !adb.in_power_save ? " online" : "");
+  const stateLabel = adb.in_power_save
+    ? "Game in Power-Saving Mode (swipe down in BlueStacks to wake)"
+    : adb.running
     ? (adb.connected ? "Auto-Tracking Live" : "Running (Reconnecting...)")
     : (adb.connected ? "ADB Connected (Idle)" : (adb.last_error || "ADB Standby"));
   statusText.textContent = stateLabel;
