@@ -7,5 +7,14 @@
     "source": "adb_live_sample",
     "event_tag": "Hot Time",
     "notes": "Live wave-bar pace sample on BlueStacks (121px -> 203px in 8.85s over 400px bar)"
+  },
+  {
+    "timestamp": "2026-12-27T11:05:11+00:00",
+    "stage": 790,
+    "mpw": 18,
+    "clear_time_s": 71.046,
+    "source": "adb_wrap",
+    "event_tag": "Normal",
+    "notes": "Auto-detected wave-bar wrap (read-only ADB)"
   }
 ]

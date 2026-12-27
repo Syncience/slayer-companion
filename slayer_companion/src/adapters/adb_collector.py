@@ -50,6 +50,101 @@ def discover_adb_binary() -> str | None:
     return None
 
 
+def _iter_decoded_rows(png_bytes: bytes, max_y: int) -> tuple[int, int, int, list[tuple[int, bytearray]]]:
+    """Decode PNG scanlines 0..max_y in pure Python (no PIL)."""
+    if len(png_bytes) < 33 or png_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("Invalid PNG stream")
+
+    pos = 8
+    idat = bytearray()
+    w = h = ct = 0
+    while pos + 8 <= len(png_bytes):
+        length = struct.unpack(">I", png_bytes[pos : pos + 4])[0]
+        ctype = png_bytes[pos + 4 : pos + 8]
+        cdata = png_bytes[pos + 8 : pos + 8 + length]
+        pos += 12 + length
+        if ctype == b"IHDR":
+            w, h, _bd, ct = struct.unpack(">IIBB", cdata[:10])
+        elif ctype == b"IDAT":
+            idat.extend(cdata)
+        elif ctype == b"IEND":
+            break
+
+    if w <= 0 or h <= 0 or not idat:
+        raise ValueError("PNG missing IHDR or IDAT chunks")
+
+    raw = zlib.decompress(bytes(idat))
+    bpp = 4 if ct == 6 else 3
+    stride = w * bpp
+    end_y = max(0, min(h - 1, max_y))
+    prev = bytearray(stride)
+    rows: list[tuple[int, bytearray]] = []
+
+    for y in range(end_y + 1):
+        start = y * (stride + 1)
+        f = raw[start]
+        row = bytearray(raw[start + 1 : start + 1 + stride])
+        if f == 1:
+            for i in range(bpp, stride):
+                row[i] = (row[i] + row[i - bpp]) & 0xFF
+        elif f == 2:
+            for i in range(stride):
+                row[i] = (row[i] + prev[i]) & 0xFF
+        elif f == 3:
+            for i in range(stride):
+                a = row[i - bpp] if i >= bpp else 0
+                row[i] = (row[i] + ((a + prev[i]) >> 1)) & 0xFF
+        elif f == 4:
+            for i in range(stride):
+                a = row[i - bpp] if i >= bpp else 0
+                b = prev[i]
+                c = prev[i - bpp] if i >= bpp else 0
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                row[i] = (row[i] + pr) & 0xFF
+        prev = row
+        rows.append((y, row))
+    return w, h, bpp, rows
+
+
+def is_power_save_screen(png_bytes: bytes, threshold: float = 0.85) -> bool:
+    """Detect Slayer Legend in-game Power-Saving Mode (nearly pure black top band)."""
+    if len(png_bytes) < 33 or png_bytes[:8] != b"\x89PNG\r\n\x1a\n":
+        return False
+    pos = 8
+    w = h = 0
+    while pos + 8 <= len(png_bytes):
+        length = struct.unpack(">I", png_bytes[pos : pos + 4])[0]
+        ctype = png_bytes[pos + 4 : pos + 8]
+        if ctype == b"IHDR":
+            w, h = struct.unpack(">II", png_bytes[pos + 8 : pos + 16])
+            break
+        pos += 12 + length
+    if w <= 0 or h <= 0:
+        return False
+
+    y_lo = int(h * 0.06)
+    y_hi = int(h * 0.20)
+    _, _, bpp, rows = _iter_decoded_rows(png_bytes, int(h * 0.22))
+    dark = total = 0
+    x_step = max(1, w // 45)
+    y_step = max(1, (y_hi - y_lo) // 12)
+    for y, row in rows:
+        if y < y_lo or y > y_hi or ((y - y_lo) % y_step != 0):
+            continue
+        for x in range(int(w * 0.05), int(w * 0.95), x_step):
+            r = row[x * bpp]
+            g = row[x * bpp + 1]
+            b = row[x * bpp + 2]
+            total += 1
+            if r < 15 and g < 15 and b < 15:
+                dark += 1
+    if total == 0:
+        return False
+    return (dark / total) >= threshold
+
+
 def decode_orange_bar_pct(png_bytes: bytes, y_ratio: float = 0.155) -> OrangeBarReading:
     """Decode a single PNG scanline in pure Python (no PIL) and measure #FF8E00 bar fill."""
     if len(png_bytes) < 33 or png_bytes[:8] != b"\x89PNG\r\n\x1a\n":
@@ -146,6 +241,7 @@ class ClearTimeTracker:
         self._running = False
         self._thread: threading.Thread | None = None
         self._connected = False
+        self._in_power_save = False
         self._last_error: str = ""
         self._last_reading: OrangeBarReading | None = None
         self._prev_pct: float | None = None
@@ -204,7 +300,15 @@ class ClearTimeTracker:
                 capture_output=True,
                 timeout=10,
             )
-            reading = decode_orange_bar_pct(self._tmp_png.read_bytes())
+            png_bytes = self._tmp_png.read_bytes()
+            if is_power_save_screen(png_bytes):
+                with self._lock:
+                    self._in_power_save = True
+                    self._last_error = "Game is in Power-Saving Mode (auto-sleep)"
+                return None
+            with self._lock:
+                self._in_power_save = False
+            reading = decode_orange_bar_pct(png_bytes)
             self.process_reading(reading)
             return reading
         except Exception as exc:
@@ -285,6 +389,7 @@ class ClearTimeTracker:
                 "serial": self.serial,
                 "running": self._running,
                 "connected": self._connected,
+                "in_power_save": self._in_power_save,
                 "last_error": self._last_error,
                 "progress_pct": self._last_reading.progress_pct if self._last_reading else None,
                 "last_capture_ts": self._last_reading.timestamp if self._last_reading else None,
