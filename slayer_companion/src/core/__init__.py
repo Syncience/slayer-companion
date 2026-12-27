@@ -24,6 +24,14 @@ from .models import (
     StageData,
     StageYield,
 )
+from .synergy_engine import (
+    LoadoutEvaluation,
+    RiftLoadout,
+    SkillStoneSpec,
+    SynergyDatabase,
+    compare_rift_loadouts,
+    evaluate_rift_loadout,
+)
 
 __all__ = [
     "AdvisorResult",
@@ -31,17 +39,23 @@ __all__ = [
     "EventBuffs",
     "HistoryStore",
     "LiveCalibration",
+    "LoadoutEvaluation",
     "MpwBenchmark",
     "OfflineHuntResult",
     "PlayerProfile",
+    "RiftLoadout",
     "SPIRIT_SKILL_BONUS",
+    "SkillStoneSpec",
     "SlayerDataset",
     "SoulData",
     "StageCandidate",
     "StageData",
     "StageYield",
+    "SynergyDatabase",
     "build_advisor_report",
+    "compare_rift_loadouts",
     "compute_offline_hunt",
+    "evaluate_rift_loadout",
     "evaluate_stage",
     "evaluate_stages",
     "format_compact",

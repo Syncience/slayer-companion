@@ -1,0 +1,214 @@
+[
+  {
+    "id": 1,
+    "name": "Hi",
+    "nameKorean": "헤",
+    "element": "Fire",
+    "type": "attribute",
+    "category": "element",
+    "color": "#F6473F",
+    "description": "Increases fire attribute damage",
+    "ability": {
+      "name": "Fire Attribute Boost",
+      "description": "Increases fire attribute damage by n%",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_1.png"
+    }
+  },
+  {
+    "id": 2,
+    "name": "A",
+    "nameKorean": "아",
+    "element": "Water",
+    "type": "attribute",
+    "category": "element",
+    "color": "#4CB0F9",
+    "description": "Increases water attribute damage",
+    "ability": {
+      "name": "Water Attribute Boost",
+      "description": "Increases water attribute damage by n%",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_2.png"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Je",
+    "nameKorean": "마이",
+    "element": "Wind",
+    "type": "attribute",
+    "category": "element",
+    "color": "#64E69A",
+    "description": "Increases wind attribute damage",
+    "ability": {
+      "name": "Wind Attribute Boost",
+      "description": "Increases wind attribute damage by n%",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_3.png"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Ti",
+    "nameKorean": "티",
+    "element": "Earth",
+    "type": "attribute",
+    "category": "element",
+    "color": "#F59B25",
+    "description": "Increases earth attribute damage",
+    "ability": {
+      "name": "Earth Attribute Boost",
+      "description": "Increases earth attribute damage by n%",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_4.png"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Ku",
+    "nameKorean": "쿠",
+    "element": "Neutral",
+    "type": "battle",
+    "category": "attribute",
+    "description": "Grants immediate attacks",
+    "ability": {
+      "name": "Immediate Strike",
+      "description": "Grants n immediate attacks",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_5.png"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Pe",
+    "nameKorean": "페인팅",
+    "element": "Neutral",
+    "type": "battle",
+    "category": "attribute",
+    "description": "Rapid consecutive attacks",
+    "ability": {
+      "name": "Rapid Assault",
+      "description": "Attacks n times per second for n seconds",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_6.png"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Sha",
+    "nameKorean": "샤만",
+    "element": "Neutral",
+    "type": "battle",
+    "category": "attribute",
+    "description": "Random area attacks",
+    "ability": {
+      "name": "Chaos Strike",
+      "description": "Randomly attacks n times within range",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_7.png"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Po",
+    "nameKorean": "포",
+    "element": "Neutral",
+    "type": "battle",
+    "category": "attribute",
+    "description": "Delayed powerful attacks",
+    "ability": {
+      "name": "Delayed Barrage",
+      "description": "Attacks n times after 2 seconds in battle",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_8.png"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Na",
+    "nameKorean": "메",
+    "element": "Neutral",
+    "type": "weapon",
+    "category": "weapon",
+    "weaponType": "Spear",
+    "description": "Close-range area damage",
+    "ability": {
+      "name": "Point Blank",
+      "description": "Deals n% damage to enemies within range 1",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_9.png"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Rion",
+    "nameKorean": "레오네",
+    "element": "Neutral",
+    "type": "weapon",
+    "category": "weapon",
+    "weaponType": "Sword",
+    "description": "Variable range damage",
+    "ability": {
+      "name": "Variable Strike",
+      "description": "Deals n% damage to enemies within range n",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_10.png"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Ru",
+    "nameKorean": "레",
+    "element": "Neutral",
+    "type": "weapon",
+    "category": "weapon",
+    "weaponType": "Scythe",
+    "description": "Extended range damage",
+    "ability": {
+      "name": "Long Reach",
+      "description": "Deals n% damage to enemies within range n",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_11.png"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Mus",
+    "nameKorean": "무스",
+    "element": "Neutral",
+    "type": "weapon",
+    "category": "weapon",
+    "weaponType": "Wand",
+    "description": "Area effect damage",
+    "ability": {
+      "name": "Area Blast",
+      "description": "Deals n% damage to enemies within range n",
+      "scalesWithStars": true
+    },
+    "images": {
+      "sprite": "familiars/Demon_12.png"
+    }
+  }
+]

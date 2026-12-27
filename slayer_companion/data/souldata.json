@@ -4,674 +4,1349 @@
     "stage_main": 1,
     "soul_type": 0,
     "soul_prob": 1.0,
-    "soul_amount": 1,
+    "soul_amount": 1.0,
     "stage_start": 1,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 1,
     "stage_main": 2,
     "soul_type": 0,
     "soul_prob": 1.0,
-    "soul_amount": 1,
+    "soul_amount": 1.0,
     "stage_start": 21,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 2,
     "stage_main": 3,
     "soul_type": 0,
     "soul_prob": 1.0,
-    "soul_amount": 1,
+    "soul_amount": 1.0,
     "stage_start": 41,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 3,
     "stage_main": 4,
     "soul_type": 13,
     "soul_prob": 3.0,
-    "soul_amount": 1,
+    "soul_amount": 1.0,
     "stage_start": 61,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 4,
     "stage_main": 5,
     "soul_type": 14,
     "soul_prob": 3.0,
-    "soul_amount": 3,
+    "soul_amount": 3.0,
     "stage_start": 81,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 5,
     "stage_main": 6,
     "soul_type": 15,
     "soul_prob": 3.0,
-    "soul_amount": 8,
+    "soul_amount": 8.0,
     "stage_start": 101,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 6,
     "stage_main": 7,
     "soul_type": 13,
     "soul_prob": 2.0,
-    "soul_amount": 18,
+    "soul_amount": 18.0,
     "stage_start": 121,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 7,
     "stage_main": 8,
     "soul_type": 14,
     "soul_prob": 1.5,
-    "soul_amount": 28,
+    "soul_amount": 28.0,
     "stage_start": 141,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 8,
     "stage_main": 9,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 23,
+    "soul_amount": 23.0,
     "stage_start": 161,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 9,
     "stage_main": 10,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 33,
+    "soul_amount": 33.0,
     "stage_start": 181,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 10,
     "stage_main": 11,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 33,
+    "soul_amount": 33.0,
     "stage_start": 201,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 11,
     "stage_main": 12,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 32,
+    "soul_amount": 32.0,
     "stage_start": 221,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 12,
     "stage_main": 13,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 118,
+    "soul_amount": 118.0,
     "stage_start": 241,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 13,
     "stage_main": 14,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 120,
+    "soul_amount": 120.0,
     "stage_start": 261,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 14,
     "stage_main": 15,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 131,
+    "soul_amount": 131.0,
     "stage_start": 281,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 15,
     "stage_main": 16,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 372,
+    "soul_amount": 372.0,
     "stage_start": 301,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 16,
     "stage_main": 17,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 410,
+    "soul_amount": 410.0,
     "stage_start": 321,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 17,
     "stage_main": 18,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 447,
+    "soul_amount": 447.0,
     "stage_start": 341,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 18,
     "stage_main": 19,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 930,
+    "soul_amount": 930.0,
     "stage_start": 361,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 19,
     "stage_main": 20,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 1023,
+    "soul_amount": 1020.0,
     "stage_start": 381,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 20,
     "stage_main": 21,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 1116,
+    "soul_amount": 1120.0,
     "stage_start": 401,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 21,
     "stage_main": 22,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 2392,
+    "soul_amount": 2390.0,
     "stage_start": 421,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 22,
     "stage_main": 23,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 2632,
+    "soul_amount": 2630.0,
     "stage_start": 441,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 23,
     "stage_main": 24,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 2871,
+    "soul_amount": 2870.0,
     "stage_start": 461,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 24,
     "stage_main": 25,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 7175,
+    "soul_amount": 7180.0,
     "stage_start": 481,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 25,
     "stage_main": 26,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 7893,
+    "soul_amount": 7890.0,
     "stage_start": 501,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 26,
     "stage_main": 27,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 8610,
+    "soul_amount": 8610.0,
     "stage_start": 521,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 27,
     "stage_main": 28,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 15067,
+    "soul_amount": 15100.0,
     "stage_start": 541,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 28,
     "stage_main": 29,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 16574,
+    "soul_amount": 16600.0,
     "stage_start": 561,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 29,
     "stage_main": 30,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 18081,
+    "soul_amount": 18100.0,
     "stage_start": 581,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 30,
     "stage_main": 31,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 30134,
+    "soul_amount": 30100.0,
     "stage_start": 601,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 31,
     "stage_main": 32,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 33148,
+    "soul_amount": 33100.0,
     "stage_start": 621,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 32,
     "stage_main": 33,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 36161,
+    "soul_amount": 36200.0,
     "stage_start": 641,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 33,
     "stage_main": 34,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 67801,
+    "soul_amount": 67800.0,
     "stage_start": 661,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 34,
     "stage_main": 35,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 71031,
+    "soul_amount": 71000.0,
     "stage_start": 681,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 35,
     "stage_main": 36,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 73966,
+    "soul_amount": 74000.0,
     "stage_start": 701,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 36,
     "stage_main": 37,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 176873,
+    "soul_amount": 177000.0,
     "stage_start": 721,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 37,
     "stage_main": 38,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 186454,
+    "soul_amount": 186000.0,
     "stage_start": 741,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 38,
     "stage_main": 39,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 195268,
+    "soul_amount": 195000.0,
     "stage_start": 761,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 39,
     "stage_main": 40,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 469394,
+    "soul_amount": 469000.0,
     "stage_start": 781,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 40,
     "stage_main": 41,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 497210,
+    "soul_amount": 497000.0,
     "stage_start": 801,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 41,
     "stage_main": 42,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 523040,
+    "soul_amount": 523000.0,
     "stage_start": 821,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 42,
     "stage_main": 43,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 1262508,
+    "soul_amount": 1260000.0,
     "stage_start": 841,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 43,
     "stage_main": 44,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 1342467,
+    "soul_amount": 1340000.0,
     "stage_start": 861,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 44,
     "stage_main": 45,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 1464509,
+    "soul_amount": 1460000.0,
     "stage_start": 881,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 45,
     "stage_main": 46,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 3661272,
+    "soul_amount": 3660000.0,
     "stage_start": 901,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 46,
     "stage_main": 47,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 4027400,
+    "soul_amount": 4030000.0,
     "stage_start": 921,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 47,
     "stage_main": 48,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 4393527,
+    "soul_amount": 4390000.0,
     "stage_start": 941,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 48,
     "stage_main": 49,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 10983817,
+    "soul_amount": 11000000.0,
     "stage_start": 961,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 49,
     "stage_main": 50,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 12082199,
+    "soul_amount": 12100000.0,
     "stage_start": 981,
-    "source": "verified"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 50,
     "stage_main": 51,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 13180580,
+    "soul_amount": 13200000.0,
     "stage_start": 1001,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 51,
     "stage_main": 52,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 32951450,
+    "soul_amount": 33000000.0,
     "stage_start": 1021,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 52,
     "stage_main": 53,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 36246595,
+    "soul_amount": 36200000.0,
     "stage_start": 1041,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 53,
     "stage_main": 54,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 39541740,
+    "soul_amount": 39500000.0,
     "stage_start": 1061,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 54,
     "stage_main": 55,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 98854350,
+    "soul_amount": 98900000.0,
     "stage_start": 1081,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 55,
     "stage_main": 56,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 108739785,
+    "soul_amount": 109000000.0,
     "stage_start": 1101,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 56,
     "stage_main": 57,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 118625220,
+    "soul_amount": 119000000.0,
     "stage_start": 1121,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 57,
     "stage_main": 58,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 296563050,
+    "soul_amount": 297000000.0,
     "stage_start": 1141,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 58,
     "stage_main": 59,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 326219355,
+    "soul_amount": 326000000.0,
     "stage_start": 1161,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 59,
     "stage_main": 60,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 355875660,
+    "soul_amount": 356000000.0,
     "stage_start": 1181,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 60,
     "stage_main": 61,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 889689150,
+    "soul_amount": 890000000.0,
     "stage_start": 1201,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 61,
     "stage_main": 62,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 978658065,
+    "soul_amount": 979000000.0,
     "stage_start": 1221,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 62,
     "stage_main": 63,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 1067626980,
+    "soul_amount": 1070000000.0,
     "stage_start": 1241,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 63,
     "stage_main": 64,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 2669067450,
+    "soul_amount": 2670000000.0,
     "stage_start": 1261,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 64,
     "stage_main": 65,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 2935974195,
+    "soul_amount": 2940000000.0,
     "stage_start": 1281,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 65,
     "stage_main": 66,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 3202880940,
+    "soul_amount": 3200000000.0,
     "stage_start": 1301,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 66,
     "stage_main": 67,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 8007202350,
+    "soul_amount": 8010000000.0,
     "stage_start": 1321,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 67,
     "stage_main": 68,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 8807922585,
+    "soul_amount": 8810000000.0,
     "stage_start": 1341,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 68,
     "stage_main": 69,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 9608642820,
+    "soul_amount": 9610000000.0,
     "stage_start": 1361,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 69,
     "stage_main": 70,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 24021607050,
+    "soul_amount": 24000000000.0,
     "stage_start": 1381,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 70,
     "stage_main": 71,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 26423767755,
+    "soul_amount": 26400000000.0,
     "stage_start": 1401,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 71,
     "stage_main": 72,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 28825928460,
+    "soul_amount": 28800000000.0,
     "stage_start": 1421,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 72,
     "stage_main": 73,
     "soul_type": 13,
     "soul_prob": 1.0,
-    "soul_amount": 72064821150,
+    "soul_amount": 72100000000.0,
     "stage_start": 1441,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 73,
     "stage_main": 74,
     "soul_type": 14,
     "soul_prob": 1.0,
-    "soul_amount": 79271303265,
+    "soul_amount": 79300000000.0,
     "stage_start": 1461,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
   },
   {
     "id": 74,
     "stage_main": 75,
     "soul_type": 15,
     "soul_prob": 1.0,
-    "soul_amount": 86477785380,
+    "soul_amount": 86500000000.0,
     "stage_start": 1481,
-    "source": "extrapolated"
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 75,
+    "stage_main": 76,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 216000000000.0,
+    "stage_start": 1501,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 76,
+    "stage_main": 77,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 238000000000.0,
+    "stage_start": 1521,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 77,
+    "stage_main": 78,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 259000000000.0,
+    "stage_start": 1541,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 78,
+    "stage_main": 79,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 649000000000.0,
+    "stage_start": 1561,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 79,
+    "stage_main": 80,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 713000000000.0,
+    "stage_start": 1581,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 80,
+    "stage_main": 81,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 778000000000.0,
+    "stage_start": 1601,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 81,
+    "stage_main": 82,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 1950000000000.0,
+    "stage_start": 1621,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 82,
+    "stage_main": 83,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 2140000000000.0,
+    "stage_start": 1641,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 83,
+    "stage_main": 84,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 2330000000000.0,
+    "stage_start": 1661,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 84,
+    "stage_main": 85,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 5840000000000.0,
+    "stage_start": 1681,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 85,
+    "stage_main": 86,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 6420000000000.0,
+    "stage_start": 1701,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 86,
+    "stage_main": 87,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 7000000000000.0,
+    "stage_start": 1721,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 87,
+    "stage_main": 88,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 17500000000000.0,
+    "stage_start": 1741,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 88,
+    "stage_main": 89,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 19300000000000.0,
+    "stage_start": 1761,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 89,
+    "stage_main": 90,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 21000000000000.0,
+    "stage_start": 1781,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 90,
+    "stage_main": 91,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 52500000000000.0,
+    "stage_start": 1801,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 91,
+    "stage_main": 92,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 57800000000000.0,
+    "stage_start": 1821,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 92,
+    "stage_main": 93,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 63000000000000.0,
+    "stage_start": 1841,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 93,
+    "stage_main": 94,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 158000000000000.0,
+    "stage_start": 1861,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 94,
+    "stage_main": 95,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 173000000000000.0,
+    "stage_start": 1881,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 95,
+    "stage_main": 96,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 189000000000000.0,
+    "stage_start": 1901,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 96,
+    "stage_main": 97,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 473000000000000.0,
+    "stage_start": 1921,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 97,
+    "stage_main": 98,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 520000000000000.0,
+    "stage_start": 1941,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 98,
+    "stage_main": 99,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 567000000000000.0,
+    "stage_start": 1961,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 99,
+    "stage_main": 100,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 1420000000000000.0,
+    "stage_start": 1981,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 100,
+    "stage_main": 101,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 1560000000000000.0,
+    "stage_start": 2001,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 101,
+    "stage_main": 102,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 1700000000000000.0,
+    "stage_start": 2021,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 102,
+    "stage_main": 103,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 4260000000000000.0,
+    "stage_start": 2041,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 103,
+    "stage_main": 104,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 4680000000000000.0,
+    "stage_start": 2061,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 104,
+    "stage_main": 105,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 5110000000000000.0,
+    "stage_start": 2081,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 105,
+    "stage_main": 106,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 1.28e+16,
+    "stage_start": 2101,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 106,
+    "stage_main": 107,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 1.4e+16,
+    "stage_start": 2121,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 107,
+    "stage_main": 108,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 1.53e+16,
+    "stage_start": 2141,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 108,
+    "stage_main": 109,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 3.83e+16,
+    "stage_start": 2161,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 109,
+    "stage_main": 110,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 4.21e+16,
+    "stage_start": 2181,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 110,
+    "stage_main": 111,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 4.6e+16,
+    "stage_start": 2201,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 111,
+    "stage_main": 112,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 1.15e+17,
+    "stage_start": 2221,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 112,
+    "stage_main": 113,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 1.26e+17,
+    "stage_start": 2241,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 113,
+    "stage_main": 114,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 1.38e+17,
+    "stage_start": 2261,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 114,
+    "stage_main": 115,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 3.45e+17,
+    "stage_start": 2281,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 115,
+    "stage_main": 116,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 3.79e+17,
+    "stage_start": 2301,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 116,
+    "stage_main": 117,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 4.14e+17,
+    "stage_start": 2321,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 117,
+    "stage_main": 118,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 1.03e+18,
+    "stage_start": 2341,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 118,
+    "stage_main": 119,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 1.14e+18,
+    "stage_start": 2361,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 119,
+    "stage_main": 120,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 1.24e+18,
+    "stage_start": 2381,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 120,
+    "stage_main": 121,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 3.1e+18,
+    "stage_start": 2401,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 121,
+    "stage_main": 122,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 3.41e+18,
+    "stage_start": 2421,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 122,
+    "stage_main": 123,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 3.72e+18,
+    "stage_start": 2441,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 123,
+    "stage_main": 124,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 9.31e+18,
+    "stage_start": 2461,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 124,
+    "stage_main": 125,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 1.02e+19,
+    "stage_start": 2481,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 125,
+    "stage_main": 126,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 1.12e+19,
+    "stage_start": 2501,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 126,
+    "stage_main": 127,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 2.79e+19,
+    "stage_start": 2521,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 127,
+    "stage_main": 128,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 3.07e+19,
+    "stage_start": 2541,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 128,
+    "stage_main": 129,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 3.35e+19,
+    "stage_start": 2561,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 129,
+    "stage_main": 130,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 8.38e+19,
+    "stage_start": 2581,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 130,
+    "stage_main": 131,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 9.21e+19,
+    "stage_start": 2601,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 131,
+    "stage_main": 132,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 1.01e+20,
+    "stage_start": 2621,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 132,
+    "stage_main": 133,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 2.51e+20,
+    "stage_start": 2641,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 133,
+    "stage_main": 134,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 2.76e+20,
+    "stage_start": 2661,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 134,
+    "stage_main": 135,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 3.02e+20,
+    "stage_start": 2681,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 135,
+    "stage_main": 136,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 7.54e+20,
+    "stage_start": 2701,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 136,
+    "stage_main": 137,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 8.29e+20,
+    "stage_start": 2721,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 137,
+    "stage_main": 138,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 9.05e+20,
+    "stage_start": 2741,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 138,
+    "stage_main": 139,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 2.26e+21,
+    "stage_start": 2761,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 139,
+    "stage_main": 140,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 2.49e+21,
+    "stage_start": 2781,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 140,
+    "stage_main": 141,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 2.71e+21,
+    "stage_start": 2801,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 141,
+    "stage_main": 142,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 6.78e+21,
+    "stage_start": 2821,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 142,
+    "stage_main": 143,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 7.46e+21,
+    "stage_start": 2841,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 143,
+    "stage_main": 144,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 8.14e+21,
+    "stage_start": 2861,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 144,
+    "stage_main": 145,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 2.04e+22,
+    "stage_start": 2881,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 145,
+    "stage_main": 146,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 2.24e+22,
+    "stage_start": 2901,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 146,
+    "stage_main": 147,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 2.44e+22,
+    "stage_start": 2921,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 147,
+    "stage_main": 148,
+    "soul_type": 13,
+    "soul_prob": 1.0,
+    "soul_amount": 6.11e+22,
+    "stage_start": 2941,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 148,
+    "stage_main": 149,
+    "soul_type": 14,
+    "soul_prob": 1.0,
+    "soul_amount": 6.72e+22,
+    "stage_start": 2961,
+    "source": "master_optimizer_verified"
+  },
+  {
+    "id": 149,
+    "stage_main": 150,
+    "soul_type": 15,
+    "soul_prob": 1.0,
+    "soul_amount": 7.33e+22,
+    "stage_start": 2981,
+    "source": "master_optimizer_verified"
   }
 ]

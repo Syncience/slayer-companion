@@ -110,7 +110,7 @@ def _calculator_matrix(
 
     # Title banner
     grid[0][0] = "SLAYER LEGEND STAGE & EVENT CALCULATOR v2"
-    grid[1][0] = "Blue cells = editable inputs | Live Calibration enabled | Expanded Stages 1-1500 & Soul Main 1-75"
+    grid[1][0] = "Blue cells = editable inputs | Live Calibration enabled | Master Optimizer Stages 1-2000 & Souls 1-150"
 
     # Block A: Player Profile (A4:C16) -> 0-based rows 3..15
     grid[3][0] = "PLAYER PROFILE"
@@ -200,7 +200,7 @@ def _calculator_matrix(
     grid[3][8] = "OFFLINE HUNT REWARDS"
     grid[3][9] = "VALUE"
     offline_rows = [
-        ("Stage Name", '=IFERROR(INDEX(STAGEDATA!B2:B1501,MATCH(B5,STAGEDATA!A2:A1501,0)),"N/A")'),
+        ("Stage Name", '=IFERROR(INDEX(STAGEDATA!B2:B2001,MATCH(B5,STAGEDATA!A2:A2001,0)),"N/A")'),
         ("Idle Time (min)", "=B16"),
         ("Gold Gain", "=MATHS!B55"),
         ("EXP Gain", "=MATHS!B56"),
@@ -285,7 +285,7 @@ def _maths_matrix() -> list[list[Any]]:
     # Parameters & Effective Multipliers (A2:B12)
     params = [
         ("Max Stage", "=Calculator!B5"),
-        ("Stage Gold Factor (Prev)", "=IFERROR(INDEX(STAGEDATA!$R$2:$R$1501,MATCH(MAX(1,B2-1),STAGEDATA!$A$2:$A$1501,0)),1)"),
+        ("Stage Gold Factor (Prev)", "=IFERROR(INDEX(STAGEDATA!$R$2:$R$2001,MATCH(MAX(1,B2-1),STAGEDATA!$A$2:$A$2001,0)),1)"),
         ("Extra Gold", "=Calculator!B6/100"),
         ("Extra EXP", "=Calculator!B7/100"),
         ("Zeke Wisdom", "=Calculator!B8/100"),
@@ -293,8 +293,8 @@ def _maths_matrix() -> list[list[Any]]:
         ("TODD Buff", "=IFERROR(IF(Calculator!C10=TRUE,INDEX($E$2:$E$7,MATCH(Calculator!B10,$D$2:$D$7,0))*1.1,INDEX($E$2:$E$7,MATCH(Calculator!B10,$D$2:$D$7,0))),0)"),
         ("LUGA Buff", "=IFERROR(IF(Calculator!C11=TRUE,INDEX($E$2:$E$7,MATCH(Calculator!B11,$D$2:$D$7,0))*1.1,INDEX($E$2:$E$7,MATCH(Calculator!B11,$D$2:$D$7,0))),0)"),
         ("Theo Gold Mult", "=H2*B3*(1+B4)*(1+B8)"),
-        ("Effective Gold Mult", "=IF(AND(Calculator!B26=TRUE,Calculator!B28>0),IFERROR(Calculator!B28/INDEX(STAGEDATA!$L$2:$L$1501,MATCH(Calculator!B27,STAGEDATA!$A$2:$A$1501,0)),B10),B10)"),
-        ("Effective EXP Mult", "=IF(AND(Calculator!B26=TRUE,Calculator!B29>0),IFERROR(Calculator!B29/INDEX(STAGEDATA!$N$2:$N$1501,MATCH(Calculator!B27,STAGEDATA!$A$2:$A$1501,0)),H3*(1+B5)*(1+B9)),H3*(1+B5)*(1+B9))"),
+        ("Effective Gold Mult", "=IF(AND(Calculator!B26=TRUE,Calculator!B28>0),IFERROR(Calculator!B28/INDEX(STAGEDATA!$L$2:$L$2001,MATCH(Calculator!B27,STAGEDATA!$A$2:$A$2001,0)),B10),B10)"),
+        ("Effective EXP Mult", "=IF(AND(Calculator!B26=TRUE,Calculator!B29>0),IFERROR(Calculator!B29/INDEX(STAGEDATA!$N$2:$N$2001,MATCH(Calculator!B27,STAGEDATA!$A$2:$A$2001,0)),H3*(1+B5)*(1+B9)),H3*(1+B5)*(1+B9))"),
     ]
     for idx, (lbl, form) in enumerate(params, start=1):
         grid[idx][0] = lbl
@@ -341,23 +341,23 @@ def _maths_matrix() -> list[list[Any]]:
     for j, (cc, mc) in enumerate(zip(calc_cols, m_cols)):
         col = 1 + j
         grid[14][col] = f"=Calculator!{cc}20"
-        grid[15][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$E$2:$E$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0)),0))"
+        grid[15][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$E$2:$E$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0)),0))"
         grid[16][col] = f"=MAX(1,Calculator!{cc}21)"
         grid[17][col] = f"=MAX(0,Calculator!{cc}22)"
         grid[18][col] = (
-            f'=IF({mc}15=0,"",IFERROR(IF(INDEX(STAGEDATA!$A$2:$A$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0))>0,'
-            f'IF(INDEX(SOULDATA!$C$2:$C$76,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$76,0))=13,"SOUL GREEN",'
-            f'IF(INDEX(SOULDATA!$C$2:$C$76,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$76,0))=14,"SOUL BLUE",'
-            f'IF(INDEX(SOULDATA!$C$2:$C$76,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$76,0))=15,"SOUL RED",""))),""),""))'
+            f'=IF({mc}15=0,"",IFERROR(IF(INDEX(STAGEDATA!$A$2:$A$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0))>0,'
+            f'IF(INDEX(SOULDATA!$C$2:$C$151,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$151,0))=13,"SOUL GREEN",'
+            f'IF(INDEX(SOULDATA!$C$2:$C$151,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$151,0))=14,"SOUL BLUE",'
+            f'IF(INDEX(SOULDATA!$C$2:$C$151,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$151,0))=15,"SOUL RED",""))),""),""))'
         )
-        grid[19][col] = f'=IF({mc}15=0,"",IFERROR(INDEX(STAGEDATA!$AA$2:$AA$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0)),""))'
-        grid[20][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$L$2:$L$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0)),0))"
-        grid[21][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$M$2:$M$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0)),0))"
-        grid[22][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$N$2:$N$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0)),0))"
-        grid[23][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$O$2:$O$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0))*0.01,0))"
-        grid[24][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$P$2:$P$1501,MATCH({mc}15,STAGEDATA!$A$2:$A$1501,0))*0.01,0))"
-        grid[25][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(SOULDATA!$D$2:$D$76,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$76,0))*0.01,0))"
-        grid[26][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(SOULDATA!$E$2:$E$76,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$76,0)),0))"
+        grid[19][col] = f'=IF({mc}15=0,"",IFERROR(INDEX(STAGEDATA!$AA$2:$AA$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0)),""))'
+        grid[20][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$L$2:$L$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0)),0))"
+        grid[21][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$M$2:$M$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0)),0))"
+        grid[22][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$N$2:$N$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0)),0))"
+        grid[23][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$O$2:$O$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0))*0.01,0))"
+        grid[24][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(STAGEDATA!$P$2:$P$2001,MATCH({mc}15,STAGEDATA!$A$2:$A$2001,0))*0.01,0))"
+        grid[25][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(SOULDATA!$D$2:$D$151,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$151,0))*0.01,0))"
+        grid[26][col] = f"=IF({mc}15=0,0,IFERROR(INDEX(SOULDATA!$E$2:$E$151,MATCH(ROUNDUP({mc}15/20,0),SOULDATA!$B$2:$B$151,0)),0))"
         # Gold/min & EXP/min
         grid[27][col] = f"=IF({mc}15=0,0,{mc}21*$B$11*Calculator!$B$20*({mc}16*10+10)*60/{mc}17)"
         grid[28][col] = f"=IF({mc}15=0,0,{mc}23*$B$12*Calculator!$B$21*({mc}16*10+10)*60/{mc}17)"
@@ -412,13 +412,13 @@ def _maths_matrix() -> list[list[Any]]:
 
     # Offline Hunt formulas (rows 55..61 -> indices 54..60)
     offline = [
-        (55, "OFFLINE GOLD", "=IFERROR(INDEX(STAGEDATA!$T$2:$T$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*(1+$B$4)*Calculator!$B$20*Calculator!$B$16,0)"),
-        (56, "OFFLINE EXP", "=IFERROR(INDEX(STAGEDATA!$U$2:$U$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*(1+$B$5)*Calculator!$B$21*Calculator!$B$16,0)"),
-        (57, "OFFLINE CUBES", "=IFERROR(INDEX(STAGEDATA!$V$2:$V$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*(1+$B$6)*Calculator!$B$19*Calculator!$B$16,0)"),
-        (58, "OFFLINE STONES", "=IFERROR(ROUNDDOWN(INDEX(STAGEDATA!$W$2:$W$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*Calculator!$B$16/4,0)*4,0)"),
-        (59, "OFFLINE SOULS", "=IFERROR(INDEX(STAGEDATA!$Y$2:$Y$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*(1+$B$7)*Calculator!$B$23*Calculator!$B$16,0)"),
-        (60, "OFFLINE DICE", "=IFERROR(INDEX(STAGEDATA!$X$2:$X$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*Calculator!$B$16,0)"),
-        (61, "OFFLINE DIAMONDS", "=IFERROR(INDEX(STAGEDATA!$Z$2:$Z$1501,MATCH($B$2,STAGEDATA!$A$2:$A$1501,0))*Calculator!$B$16,0)"),
+        (55, "OFFLINE GOLD", "=IFERROR(INDEX(STAGEDATA!$T$2:$T$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*(1+$B$4)*Calculator!$B$20*Calculator!$B$16,0)"),
+        (56, "OFFLINE EXP", "=IFERROR(INDEX(STAGEDATA!$U$2:$U$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*(1+$B$5)*Calculator!$B$21*Calculator!$B$16,0)"),
+        (57, "OFFLINE CUBES", "=IFERROR(INDEX(STAGEDATA!$V$2:$V$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*(1+$B$6)*Calculator!$B$19*Calculator!$B$16,0)"),
+        (58, "OFFLINE STONES", "=IFERROR(ROUNDDOWN(INDEX(STAGEDATA!$W$2:$W$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*Calculator!$B$16/4,0)*4,0)"),
+        (59, "OFFLINE SOULS", "=IFERROR(INDEX(STAGEDATA!$Y$2:$Y$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*(1+$B$7)*Calculator!$B$23*Calculator!$B$16,0)"),
+        (60, "OFFLINE DICE", "=IFERROR(INDEX(STAGEDATA!$X$2:$X$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*Calculator!$B$16,0)"),
+        (61, "OFFLINE DIAMONDS", "=IFERROR(INDEX(STAGEDATA!$Z$2:$Z$2001,MATCH($B$2,STAGEDATA!$A$2:$A$2001,0))*Calculator!$B$16,0)"),
     ]
     for r, lbl, form in offline:
         grid[r - 1][0] = lbl
